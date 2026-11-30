@@ -1,9 +1,17 @@
 # My Portfolio Architecture Guide
 
 ## Project Overview
-A modern, bento-grid style portfolio web application utilizing React, Tailwind CSS v4, and Framer Motion. 
+A single-column personal portfolio (React 19, Vite, Tailwind CSS 3) for cybersecurity hiring teams. Read `PRODUCT.md` for audience and facts, and `DESIGN.md` before changing anything visual.
 
-## Recent Architectural Shifts (Agent Handoff)
-- **Data Centralization**: All massive constant data arrays (`PROJECTS`, `EXPERIENCE`, `SKILLS`) have been extracted from `App.jsx` and centralized into `src/data/portfolioData.jsx`. Do not hardcode new project items into the main UI file, simply append them to the exported arrays in the data file.
-- **Motion & Layout**: The previously custom `IntersectionObserver` fading elements (`FadeIn`/`TypingText`) have been thoroughly refactored out in favor of declarative `framer-motion` components (`<motion.div>`). 
-- **Aesthetics**: Heavy emphasis placed on 21st.dev style glassmorphism designs, deep background blur, gradient borders, and sleek, dynamic layout hover effects. Maintain this visual fidelity for future component additions!
+## Where things live
+- **Content:** `src/data/portfolioData.jsx` (`PROJECTS`, `EXPERIENCE`, `SKILLS_DATA`, navigation) and `src/data/profile.js` (identity, about, education, contact). Do not hardcode project items in components; append them to the data arrays.
+- **Case study notes:** `src/data/caseStudyPresentation.js`.
+- **New project:** give it a unique `id` and `title`; add `track` (`security` or `software`), `figure`, and the case study fields as you have them.
+- **Components:** `src/components/`, with case study pieces in `case-study/` and project charts in `figures/`.
+- **Colour and type tokens:** CSS variables in `src/index.css`, mapped in `tailwind.config.js`.
+
+## Design direction
+The previous glassmorphism and gradient style was replaced in November 2026. Keep the flat, hairline, single-accent system in `DESIGN.md`: no glows, gradients, pill walls or entrance animation. `framer-motion` is still listed in `package.json` but is not used.
+
+## Checks
+`npm run lint` and `npm run build`. There is no test framework.

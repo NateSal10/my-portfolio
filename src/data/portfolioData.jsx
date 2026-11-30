@@ -1,28 +1,29 @@
-import { AlertTriangle, Terminal, Eye, Database, Zap, Shield, Code, Server, CheckCircle, PlayCircle, Layers, BarChart2 } from "lucide-react";
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
-export const NAV_ITEMS = ["About", "Projects", "Experience", "Skills", "Contact"];
+export const NAV_ITEMS = ["Experience", "Projects", "Skills", "About", "Contact"];
+
+// Home page groups. A project without a `track` is listed under software.
+export const PROJECT_TRACKS = [
+  { id: "security", title: "Security work", leadWith: ["windows-monitoring", "zero-day-response"] },
+  { id: "software", title: "Software" }
+];
 
 export const PROJECTS = [
   {
     id: "compliance-copilot",
+    track: "security",
+    figure: {
+      type: "flow",
+      caption: "From requirement to tracked work",
+      steps: ["Regulatory requirements (JSON)", "Agent parser", "Gap assessment", "Azure DevOps work items", "Dashboard metrics"]
+    },
     title: "AI-Powered Compliance Copilot",
     role: "Informatics Capstone",
     period: "January – June 2026",
     status: "Completed",
     tags: ["AI Agents", "Azure DevOps", "Compliance Automation", "Python", "Prompt Engineering"],
     summary: "I built an AI-driven compliance system that turns regulatory requirements into traceable Azure DevOps work items. It achieved 80% accuracy in gap detection and cut manual review time by weeks per regulation.",
-    icon: (
-      <svg viewBox="0 0 21 21" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="10" height="10" fill="#f25022"/>
-        <rect x="11" y="0" width="10" height="10" fill="#7fba00"/>
-        <rect x="0" y="11" width="10" height="10" fill="#00a4ef"/>
-        <rect x="11" y="11" width="10" height="10" fill="#ffb900"/>
-      </svg>
-    ),
-    color: "from-blue-600 to-indigo-600",
-    featured: false,
-    microsoft: true,
+    sponsor: "Microsoft",
     noPage: false,
     overview: "For this Microsoft-sponsored capstone, my team built an AI-driven system that converts regulatory requirements into Azure DevOps work items with built-in traceability and remediation planning. I presented project milestones to Microsoft stakeholders and coordinated with UX and PM teammates on data ingestion pipelines and Copilot agent workflows.",
     problem: "Security and compliance teams have a highly manual process for turning broad security requirements into actionable Azure DevOps work items. The challenge is automating this mapping process to create clear gap assessments and remediation plans, so teams can accurately track progress and drive measurable compliance improvements.",
@@ -50,16 +51,21 @@ export const PROJECTS = [
   },
   {
     id: "homesphere-erm",
+    track: "security",
+    screenshots: [
+      { src: "/screenshots/homesphere-raci.png", caption: "RACI matrix — five prioritized risks mapped to 11 organizational roles" }
+    ],
+    figure: {
+      type: "image", src: "/screenshots/homesphere-heatmap-detail.png", width: 620, height: 465,
+      alt: "Risk heatmap from the live tool: 15 risks plotted by likelihood and impact, with the risk appetite boundary",
+      caption: "Heatmap from the live tool"
+    },
     title: "HomeSphere Risk Management Tool",
     role: "Enterprise Risk Management Course Project",
     period: "January – March 2026",
     status: "Completed",
     tags: ["JavaScript", "Firebase", "Risk Management", "ERM", "RACI", "HIPAA", "Risk Heatmap"],
     summary: "This is a risk management tool I built for HomeSphere Robotics, a fictional consumer robotics company. It includes an interactive 5×5 risk heatmap, weighted impact scoring, and a RACI matrix that saves your data in real-time.",
-    icon: <CheckCircle size={22} />,
-    color: "from-indigo-500 to-violet-600",
-    featured: false,
-    microsoft: false,
     noPage: false,
     liveUrl: "https://homesphere-92352.web.app/",
     overview: "I built this tool as a semester-long project for an Enterprise Risk Management course. It implements a production-grade framework for a robotics company that operates inside people's homes. The app handles everything from risk heatmaps to weighted impact scoring and accountability matrices.",
@@ -85,16 +91,18 @@ export const PROJECTS = [
   },
   {
     id: "trading-simulator",
+    track: "software",
+    figure: {
+      type: "image", src: "/screenshots/practice-chart.png", width: 1408, height: 720,
+      alt: "TradeForge practice mode: a candlestick chart with Asia, London and New York session overlays",
+      caption: "TradeForge practice chart"
+    },
     title: "TradeForge",
     role: "Trading Simulator & Prop Firm Trainer",
     period: "March 2026 – Present",
     status: "In Progress",
     tags: ["React", "Vite", "TradingView Lightweight Charts", "Firebase Auth", "Google Sign-In", "Backtesting", "JavaScript", "ICT / SMC"],
     summary: "I built TradeForge to go beyond what TradingView offers. It's a full-stack platform for bar-by-bar market replay with real order simulation, a visual backtester, prop firm challenge mode, and accounts that save your trade history automatically.",
-    icon: <Zap size={22} />,
-    color: "from-cyan-500 to-blue-600",
-    featured: false,
-    microsoft: false,
     noPage: false,
     overview: "TradingView is great, but it's hard to get serious practice because you can't replay markets with real order execution. I built TradeForge to fill that gap. It's a complete trading environment with a replay engine, live order simulation, and a prop firm challenge mode that enforces real risk rules.",
     problem: "Passing a prop firm challenge requires realistic practice under strict risk rules, but most tools don't track your P&L or enforce daily loss limits. TradingView's replay is read-only, and other simulators are either too expensive or too clunky. I wanted something that combined real simulation with persistent account history.",
@@ -113,32 +121,26 @@ export const PROJECTS = [
     ],
     featureCards: [
       {
-        icon: <PlayCircle size={20} />,
         title: "Market Replay Mode",
         desc: "Replay any historical market candle-by-candle at your own pace. Place market, limit, stop, and stop-limit orders that fill at accurate historical prices, with trailing stop support and a live P&L panel that updates in real time."
       },
       {
-        icon: <Shield size={20} />,
         title: "Prop Firm Challenge Simulator",
         desc: "Configure your challenge rules, like daily loss limits and max drawdown. TradeForge tracks your balance in real time and shows how much room you have left each day, so you build the discipline to pass before going live."
       },
       {
-        icon: <Code size={20} />,
         title: "Google Sign-In & Account Persistence",
         desc: "Accounts are powered by Google Sign-In, so your trade history, equity curve, and win rate are saved to your profile and available from any device. Prop and paper accounts are tracked separately with a one-click reset option."
       },
       {
-        icon: <Layers size={20} />,
         title: "Visual Strategy Builder",
         desc: "Define trading strategies without writing code. Add condition blocks like entry time windows and breakout zones. The engine auto-calculates entries, stop losses, and take profits for every signal."
       },
       {
-        icon: <BarChart2 size={20} />,
         title: "Backtesting Engine & Trade Calendar",
         desc: "Run strategies across months of data in seconds. Results include a trade log and an equity curve showing your daily P&L, along with markers for economic events like CPI or FOMC."
       },
       {
-        icon: <Eye size={20} />,
         title: "ICT / SMC Chart Overlays",
         desc: "Asia, London, and New York kill zone windows are rendered as colored overlays directly on the chart. FVG (Fair Value Gap) zones are detected automatically. Each overlay is independently toggleable from the chart toolbar."
       }
@@ -164,16 +166,22 @@ export const PROJECTS = [
   },
   {
     id: "zero-day-response",
+    track: "security",
+    figure: {
+      type: "techniques",
+      caption: "Selected MITRE ATT&CK techniques from the exercise",
+      rows: [
+        { code: "T1190", observed: "SQL injection", technique: "Exploit Public-Facing Application" },
+        { code: "T1505.003", observed: ".aspx webshell", technique: "Server Software Component: Web Shell" },
+        { code: "T1574.001", observed: "DLL hijacking", technique: "Hijack Execution Flow: DLL" }
+      ]
+    },
     title: "Zero-Day Incident Response Tabletop",
     role: "ThinkCyber UW Challenge",
     period: "November 2025",
     status: "Completed",
     tags: ["Incident Response", "IOC Analysis", "PCI DSS", "MITRE ATT&CK", "Threat Intelligence"],
     summary: "As part of a five-person response team, I identified five IOCs in a simulated zero-day exploit, including malicious .aspx files, SQL injection payloads, and DLL hijacking attempts. We presented a full incident response plan to a panel of judges.",
-    icon: <AlertTriangle size={22} />,
-    color: "from-red-500 to-orange-500",
-    featured: false,
-    microsoft: false,
     noPage: false,
     overview: "A high-fidelity tabletop exercise simulating a real-world zero-day attack on a fictional fintech company (SecureShare). The exercise required active threat hunting, evidence analysis, and the development of a production-grade incident response plan under time pressure.",
     problem: "SecureShare's SOC detected anomalous outbound traffic patterns and unusual file writes to their web server. Initial triage was inconclusive. The challenge: determine the attack vector, scope the breach, and produce a complete IR plan within the exercise window.",
@@ -197,16 +205,24 @@ export const PROJECTS = [
   },
   {
     id: "pentest",
+    track: "security",
+    figure: {
+      type: "bars",
+      caption: "CVSS score of each finding, out of 10",
+      max: 10,
+      rows: [
+        { label: "SQL injection", note: "Critical", value: 9.8 },
+        { label: "Stored XSS", note: "High", value: 8.8 },
+        { label: "Broken authentication", note: "High", value: 7.5 },
+        { label: "Security misconfiguration", note: "Medium", value: 4.3 }
+      ]
+    },
     title: "Web Application Penetration Test",
     role: "Security Assessment Project",
     period: "July 2025",
     status: "Completed",
     tags: ["Penetration Testing", "Burp Suite", "Nmap", "OWASP Top 10", "Vulnerability Assessment"],
-    summary: "I ran a full black-box penetration test on a sandbox web app. I found critical vulnerabilities like SQL injection and broken authentication, then documented exactly how to fix them.",
-    icon: <Terminal size={22} />,
-    color: "from-purple-500 to-pink-500",
-    featured: false,
-    microsoft: false,
+    summary: "I ran a full black-box penetration test on a sandbox web app. I found critical and high-severity vulnerabilities, including SQL injection and broken authentication, then documented exactly how to fix them.",
     noPage: false,
     overview: "A structured penetration test following a black-box methodology against a deliberately vulnerable web application environment. The engagement covered OWASP Top 10 vulnerability classes and produced a professional pentest report suitable for executive and technical audiences.",
     problem: "The target application had never undergone a formal security assessment despite handling simulated user credentials and sensitive form data. Unknown attack surface with no baseline security posture established.",
@@ -215,7 +231,7 @@ export const PROJECTS = [
       { label: "Reconnaissance", value: "Passive OSINT using WHOIS, DNS enumeration; active scanning with Nmap for service/version detection and Dirb for directory enumeration" },
       { label: "Vulnerability Scanning", value: "Burp Suite for web application scanning; manual testing for business logic flaws not detectable by automated tools" },
       { label: "Exploitation", value: "Confirmed SQL injection via manual payload testing; XSS via DOM manipulation; session token entropy analysis revealing predictable tokens" },
-      { label: "Findings", value: "Critical: SQLi (CVSS 9.8), High: Stored XSS (CVSS 8.8), Medium: Broken Auth (CVSS 7.5), Low: Security misconfigurations (CVSS 4.3)" },
+      { label: "Findings", value: "Critical: SQLi (CVSS 9.8), High: Stored XSS (CVSS 8.8) and Broken Auth (CVSS 7.5), Medium: Security misconfigurations (CVSS 4.3)" },
       { label: "Reporting", value: "Executive summary + technical findings report with CVSS scoring, PoC screenshots, and remediation roadmap" }
     ],
     outcomes: [
@@ -228,16 +244,36 @@ export const PROJECTS = [
   },
   {
     id: "windows-monitoring",
+    track: "security",
+    figure: {
+      type: "threshold",
+      caption: "How the brute-force rule fires (spacing is illustrative)",
+      eventId: "4625",
+      count: 5,
+      windowLabel: "5 failed logons inside 60 seconds",
+      resultLabel: "Brute-force alert",
+      resultNote: "12 seconds after the threshold in the simulation"
+    },
+    watchlist: {
+      caption: "Events the monitor watches",
+      events: [
+        { id: "4624 / 4625", meaning: "Logon and failed logon" },
+        { id: "4648", meaning: "Logon with explicit credentials" },
+        { id: "4720", meaning: "Account creation" },
+        { id: "4698", meaning: "Scheduled task creation" },
+        { id: "7045", meaning: "Service install" }
+      ],
+      alerts: [
+        "Five or more failed logons in 60 seconds raise a brute-force alert.",
+        "A new admin account raises an immediate critical alert."
+      ]
+    },
     title: "Windows Security Monitoring System",
     role: "Incident Response / SIEM Project",
     period: "June 2025",
     status: "Completed",
     tags: ["PowerShell", "SIEM", "NIST CSF", "Windows Events", "Splunk"],
     summary: "I built a PowerShell tool to monitor Windows event logs and catch unauthorized access in real time. It generates alerts and builds a SOC dashboard to mimic an enterprise security workflow.",
-    icon: <Eye size={22} />,
-    color: "from-green-500 to-teal-500",
-    featured: false,
-    microsoft: false,
     noPage: false,
     overview: "A lightweight security monitoring solution built in PowerShell that ingests Windows Event Logs, correlates events against detection rules, and surfaces findings through an automated HTML dashboard — mimicking the workflow of enterprise SIEM tools like Splunk.",
     problem: "Small teams without enterprise SIEM budgets lack visibility into authentication anomalies, privilege escalation attempts, and lateral movement on Windows systems. Native Windows Event Viewer is not operationally scalable.",
@@ -259,16 +295,24 @@ export const PROJECTS = [
   },
   {
     id: "student-data-system",
+    track: "software",
+    figure: {
+      type: "list",
+      caption: "Security controls in the app",
+      items: [
+        "Parameterized queries",
+        "CSRF tokens on all forms",
+        "Rate limiting on authentication endpoints",
+        "Role-based route guards",
+        "bcrypt password hashing"
+      ]
+    },
     title: "Student Data Management System",
     role: "Full-Stack Web Application",
     period: "September – December 2024",
     status: "Completed",
     tags: ["Flask", "Python", "SQL", "Authentication", "Security Best Practices"],
     summary: "I built a Flask web app to handle records for over 200 users. It features secure authentication and admin dashboards, and it managed to speed up data retrieval by about 40%.",
-    icon: <Database size={22} />,
-    color: "from-yellow-500 to-orange-400",
-    featured: false,
-    microsoft: false,
     noPage: false,
     overview: "A production-grade student records management system built with Flask and MySQL, designed for academic staff to manage enrollment data, grades, and student profiles. Security and performance were first-class design requirements.",
     problem: "The existing system used spreadsheets with no access control, exposing all student records to any staff member. Data entry errors were frequent with no validation layer, and queries on large datasets were timing out.",
@@ -317,6 +361,7 @@ export const EXPERIENCE = [
   {
     title: "Public Relations Officer",
     company: "Husky Table Tennis Club",
+    track: "other",
     location: "Seattle, WA",
     period: "January 2024 – Present",
     type: "Club Officer",
@@ -328,6 +373,7 @@ export const EXPERIENCE = [
   {
     title: "Tennis Shop Associate",
     company: "Avanti Sports Seattle",
+    track: "other",
     location: "Seattle, WA",
     period: "December 2023 – June 2026",
     type: "Part-Time",
@@ -339,6 +385,7 @@ export const EXPERIENCE = [
   {
     title: "IT Support & Front Desk Associate",
     company: "Mill Creek Tennis Club",
+    track: "other",
     location: "Mill Creek, WA",
     period: "January 2019 – June 2026",
     type: "Part-Time",
@@ -352,32 +399,22 @@ export const EXPERIENCE = [
 export const SKILLS_DATA = [
   {
     category: "Cybersecurity",
-    icon: <Shield size={16} />,
-    color: "text-blue-400",
     items: ["Incident Response", "Vulnerability Assessment", "Risk Assessment", "Governance & Compliance", "Gap Assessment", "Compliance Reporting", "MITRE ATT&CK", "NIST CSF", "PCI DSS", "Cloud Security", "Log Analysis", "Networking", "Firewalls", "TCP Wrappers"]
   },
   {
     category: "Security Tools",
-    icon: <Terminal size={16} />,
-    color: "text-red-400",
     items: ["Rapid7 InsightIDR (SIEM)", "Fidelis EDR", "Proofpoint", "Splunk (SIEM)", "Windows Event Viewer", "Burp Suite", "Wireshark", "Nmap", "Metasploit", "Fail2Ban", "Dirb"]
   },
   {
     category: "Programming & Scripting",
-    icon: <Code size={16} />,
-    color: "text-green-400",
     items: ["Python", "PowerShell", "SQL", "JavaScript", "Java", "R", "Git", "Prompt Engineering", "AI Agent Development"]
   },
   {
     category: "Systems & Networks",
-    icon: <Server size={16} />,
-    color: "text-purple-400",
     items: ["Linux", "Windows", "Network Security", "Vulnerability Scanning", "Firewall Management"]
   },
   {
     category: "Data & Web",
-    icon: <Database size={16} />,
-    color: "text-yellow-400",
     items: ["Flask", "React", "HTML", "CSS", "MySQL", "Firebase", "Azure DevOps", "Matplotlib", "Seaborn", "Data Visualization"]
   }
 ];

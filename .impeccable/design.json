@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Nathan Salman portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Cool paper", "tonalRamp": ["#26282b", "#44484d", "#63686f", "#858b92", "#a8adb3", "#cbd0d4", "#e6e9eb", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Shirt ink", "tonalRamp": ["#15171a", "#2c3036", "#4b535c", "#727b85", "#9aa2ab", "#bfc5cc", "#d5dade", "#f1f3f4"] },
+      "accent": { "role": "primary", "displayName": "Timber", "tonalRamp": ["#2a1507", "#46240e", "#653413", "#84461c", "#a8662f", "#c98a52", "#e2a870", "#f6ddc4"] },
+      "danger": { "role": "tertiary", "displayName": "Signal red", "tonalRamp": ["#3d0c08", "#5e130e", "#821c15", "#a1241b", "#c8473d", "#e56f65", "#ffa399", "#ffdcd8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name and page titles." },
+      "identifier": { "displayName": "Identifier", "purpose": "Event and technique IDs only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "state-change", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Hover colour changes only; removed under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a view.",
+      "html": "<button class=\"ds-button\">Email me</button>",
+      "css": ".ds-button { min-height: 44px; padding: 0 20px; border: 1px solid var(--accent, #84461c); border-radius: 4px; background: var(--accent, #84461c); color: var(--accent-ink, #fff); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button:hover { background: var(--accent-strong, #653413); } .ds-button:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Actions beside the primary one.",
+      "html": "<button class=\"ds-button-secondary\">Resume</button>",
+      "css": ".ds-button-secondary { min-height: 44px; padding: 0 20px; border: 1px solid var(--control, #727b85); border-radius: 4px; background: transparent; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button-secondary:hover { background: var(--wash, #f1f3f4); } .ds-button-secondary:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labelled contact form input.",
+      "html": "<label class=\"ds-field\">Name<input></label>",
+      "css": ".ds-field { display: block; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-field input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--control, #727b85); border-radius: 4px; background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 400; } .ds-field input:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project figure",
+      "kind": "custom",
+      "refersTo": "figure-panel",
+      "description": "A chart or diagram from project data, with its caption.",
+      "html": "<figure class=\"ds-figure\"><div><span>SQL injection</span><b>9.8</b><i></i></div><figcaption>CVSS score out of 10</figcaption></figure>",
+      "css": ".ds-figure { margin: 0; font: 400 15px 'Schibsted Grotesk', system-ui, sans-serif; color: var(--ink, #15171a); } .ds-figure div { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 16px; border: 1px solid var(--line, #d5dade); border-radius: 4px; background: var(--wash, #f1f3f4); } .ds-figure i { grid-column: 1 / -1; width: 98%; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent, #84461c); } .ds-figure figcaption { margin-top: 8px; color: var(--muted, #4b535c); font-size: 14px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The working record",
+    "overview": "A familiar single-column portfolio that earns attention through specifics: real event IDs, technique IDs, scores and captures of working software. Calm, dense enough to scan, and quiet about itself. The palette comes from the portrait: shirt ink, steel rails and the atrium's timber.",
+    "keyCharacteristics": ["Conventional order and navigation.", "Hairline rules instead of cards.", "One accent, used for actions and chart marks.", "Every picture shows real data or a real screen.", "Content visible on arrival, with no entrance animation."],
+    "rules": [
+      { "name": "The Token Rule", "body": "Components use the Tailwind colour names, never literal hex. The one exception is the Microsoft mark, which keeps its brand colours.", "section": "colors" },
+      { "name": "The No Eyebrow Rule", "body": "No small label sits above a heading.", "section": "typography" },
+      { "name": "The Proportional Figures Rule", "body": "Decimals use proportional figures; tabular figures open gaps around the point in this face.", "section": "typography" }
+    ],
+    "dos": ["Do draw charts and diagrams from facts already in the project data, and say when spacing or values are illustrative.", "Do keep one view of each process.", "Do record where a new image came from."],
+    "donts": ["Don't add glows, gradients, dot grids, typewriter text, stat rows or skill pills.", "Don't style a result or status like a button.", "Don't use heavy animation or oversized editorial type.", "Don't use decorative or generated imagery that could pass for evidence."]
+  }
+}

@@ -2,27 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .dot-grid {
-    background-image: radial-gradient(rgba(100, 116, 139, 0.2) 1px, transparent 1px);
-    background-size: 24px 24px;
+/* Colours come from the portrait: shirt ink, steel rails and the atrium's timber. */
+:root {
+  --paper: #ffffff;
+  --wash: #f1f3f4;
+  --ink: #15171a;
+  --muted: #4b535c;
+  --line: #d5dade;
+  --control: #727b85;
+  --accent: #84461c;
+  --accent-strong: #653413;
+  --accent-ink: #ffffff;
+  --danger: #a1241b;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #131518;
+  --wash: #1d2024;
+  --ink: #eceef0;
+  --muted: #b0b8c1;
+  --line: #333940;
+  --control: #7d8691;
+  --accent: #e2a870;
+  --accent-strong: #f0c398;
+  --accent-ink: #1b1007;
+  --danger: #ffa399;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-padding-top: 5rem;
+    scrollbar-color: var(--control) var(--paper);
+  }
+
+  body {
+    @apply font-sans text-base;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  input, textarea {
+    caret-color: var(--accent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::marker {
+    color: var(--control);
   }
 }
 
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(to right, #3b82f6, #22d3ee);
-  z-index: 100;
-  transition: width 0.1s ease-out;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[70rem] px-5 sm:px-8;
+  }
+
+  /* Inline-level link with a touch-sized hit area. */
+  .link {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-accent underline transition-colors hover:text-accent-strong;
+  }
+
+  .button {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded border px-5 font-medium transition-colors;
+  }
+
+  .button-primary {
+    @apply border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong;
+  }
+
+  .button-secondary {
+    @apply border-control text-ink hover:bg-wash;
+  }
+
+  /* A selected toggle must not rely on colour alone (forced-colours mode). */
+  .button[aria-pressed='true'] {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  .icon-button {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded text-ink transition-colors hover:bg-wash;
+  }
+
+  .field {
+    @apply mt-1.5 w-full rounded border border-control bg-paper px-3 py-2.5 text-base text-ink aria-[invalid=true]:border-danger;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-::selection {
-  background-color: rgba(59, 130, 246, 0.3);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
 }

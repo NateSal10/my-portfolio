@@ -1,28 +1,26 @@
+const token = (name) => `var(--${name})`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      colors: {
+        paper: token('paper'),
+        wash: token('wash'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        control: token('control'),
+        accent: token('accent'),
+        'accent-strong': token('accent-strong'),
+        'accent-ink': token('accent-ink'),
+        danger: token('danger'),
+      },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      animation: {
-        'float-slow': 'float 8s ease-in-out infinite',
-        'float-medium': 'float 6s ease-in-out infinite',
-        'scroll-bounce': 'scroll-bounce 2s infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        'scroll-bounce': {
-          '0%, 20%, 50%, 80%, 100%': { transform: 'translateY(0)' },
-          '40%': { transform: 'translateY(-10px)' },
-          '60%': { transform: 'translateY(-5px)' },
-        },
-      }
-    }
+    },
   },
   plugins: [],
 }
