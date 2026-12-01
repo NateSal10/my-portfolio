@@ -4,23 +4,66 @@
   "title": "Design System: Nathan Salman portfolio",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Cool paper", "tonalRamp": ["#26282b", "#44484d", "#63686f", "#858b92", "#a8adb3", "#cbd0d4", "#e6e9eb", "#ffffff"] },
-      "ink": { "role": "neutral", "displayName": "Shirt ink", "tonalRamp": ["#15171a", "#2c3036", "#4b535c", "#727b85", "#9aa2ab", "#bfc5cc", "#d5dade", "#f1f3f4"] },
-      "accent": { "role": "primary", "displayName": "Timber", "tonalRamp": ["#2a1507", "#46240e", "#653413", "#84461c", "#a8662f", "#c98a52", "#e2a870", "#f6ddc4"] },
-      "danger": { "role": "tertiary", "displayName": "Signal red", "tonalRamp": ["#3d0c08", "#5e130e", "#821c15", "#a1241b", "#c8473d", "#e56f65", "#ffa399", "#ffdcd8"] }
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "#030712",
+          "#0c1322",
+          "#1f2a3d",
+          "#475569",
+          "#64748b",
+          "#a3b1c6",
+          "#d6dee8",
+          "#f8fafc"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal cyan",
+        "tonalRamp": [
+          "#04141a",
+          "#0e4558",
+          "#155e75",
+          "#0e7490",
+          "#22d3ee",
+          "#67e8f9",
+          "#a5f3fc",
+          "#ecfeff"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The name and page titles." },
-      "identifier": { "displayName": "Identifier", "purpose": "Event and technique IDs only." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two-line name."
+      },
+      "identifier": {
+        "displayName": "Identifier",
+        "purpose": "Event and technique IDs."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "state-change", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Hover colour changes only; removed under reduced motion." }
+      {
+        "name": "state-change",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover colour changes only; removed under reduced motion."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -30,7 +73,7 @@
       "refersTo": "button-primary",
       "description": "The main action in a view.",
       "html": "<button class=\"ds-button\">Email me</button>",
-      "css": ".ds-button { min-height: 44px; padding: 0 20px; border: 1px solid var(--accent, #84461c); border-radius: 4px; background: var(--accent, #84461c); color: var(--accent-ink, #fff); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button:hover { background: var(--accent-strong, #653413); } .ds-button:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+      "css": ".ds-button { min-height: 44px; padding: 0 20px; border: 1px solid var(--accent, #67e8f9); border-radius: 12px; background: var(--accent, #67e8f9); color: var(--accent-ink, #fff); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button:hover { background: var(--accent-strong, #a5f3fc); } .ds-button:focus-visible { outline: 2px solid var(--accent, #67e8f9); outline-offset: 3px; }"
     },
     {
       "name": "Secondary button",
@@ -38,7 +81,7 @@
       "refersTo": "button-secondary",
       "description": "Actions beside the primary one.",
       "html": "<button class=\"ds-button-secondary\">Resume</button>",
-      "css": ".ds-button-secondary { min-height: 44px; padding: 0 20px; border: 1px solid var(--control, #727b85); border-radius: 4px; background: transparent; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button-secondary:hover { background: var(--wash, #f1f3f4); } .ds-button-secondary:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+      "css": ".ds-button-secondary { min-height: 44px; padding: 0 20px; border: 1px solid var(--control, #727b85); border-radius: 12px; background: transparent; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-button-secondary:hover { background: var(--wash, #f1f3f4); } .ds-button-secondary:focus-visible { outline: 2px solid var(--accent, #67e8f9); outline-offset: 3px; }"
     },
     {
       "name": "Text field",
@@ -46,7 +89,7 @@
       "refersTo": "field",
       "description": "Labelled contact form input.",
       "html": "<label class=\"ds-field\">Name<input></label>",
-      "css": ".ds-field { display: block; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-field input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--control, #727b85); border-radius: 4px; background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 400; } .ds-field input:focus-visible { outline: 2px solid var(--accent, #84461c); outline-offset: 3px; }"
+      "css": ".ds-field { display: block; color: var(--ink, #15171a); font: 500 16px 'Schibsted Grotesk', system-ui, sans-serif; } .ds-field input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--control, #727b85); border-radius: 12px; background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 400; } .ds-field input:focus-visible { outline: 2px solid var(--accent, #67e8f9); outline-offset: 3px; }"
     },
     {
       "name": "Project figure",
@@ -54,19 +97,40 @@
       "refersTo": "figure-panel",
       "description": "A chart or diagram from project data, with its caption.",
       "html": "<figure class=\"ds-figure\"><div><span>SQL injection</span><b>9.8</b><i></i></div><figcaption>CVSS score out of 10</figcaption></figure>",
-      "css": ".ds-figure { margin: 0; font: 400 15px 'Schibsted Grotesk', system-ui, sans-serif; color: var(--ink, #15171a); } .ds-figure div { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 16px; border: 1px solid var(--line, #d5dade); border-radius: 4px; background: var(--wash, #f1f3f4); } .ds-figure i { grid-column: 1 / -1; width: 98%; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent, #84461c); } .ds-figure figcaption { margin-top: 8px; color: var(--muted, #4b535c); font-size: 14px; }"
+      "css": ".ds-figure { margin: 0; font: 400 15px 'Schibsted Grotesk', system-ui, sans-serif; color: var(--ink, #15171a); } .ds-figure div { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 16px; border: 1px solid var(--line, #d5dade); border-radius: 12px; background: var(--wash, #f1f3f4); } .ds-figure i { grid-column: 1 / -1; width: 98%; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent, #67e8f9); } .ds-figure figcaption { margin-top: 8px; color: var(--muted, #4b535c); font-size: 14px; }"
     }
   ],
   "narrative": {
-    "northStar": "The working record",
-    "overview": "A familiar single-column portfolio that earns attention through specifics: real event IDs, technique IDs, scores and captures of working software. Calm, dense enough to scan, and quiet about itself. The palette comes from the portrait: shirt ink, steel rails and the atrium's timber.",
-    "keyCharacteristics": ["Conventional order and navigation.", "Hairline rules instead of cards.", "One accent, used for actions and chart marks.", "Every picture shows real data or a real screen.", "Content visible on arrival, with no entrance animation."],
-    "rules": [
-      { "name": "The Token Rule", "body": "Components use the Tailwind colour names, never literal hex. The one exception is the Microsoft mark, which keeps its brand colours.", "section": "colors" },
-      { "name": "The No Eyebrow Rule", "body": "No small label sits above a heading.", "section": "typography" },
-      { "name": "The Proportional Figures Rule", "body": "Decimals use proportional figures; tabular figures open gaps around the point in this face.", "section": "typography" }
+    "northStar": "The night shift record",
+    "overview": "Midnight ground, a two-tone name in cyan and project cards that can be taken in quickly, backed by specifics: technique IDs, event IDs, scores and captures of working software. Dark is the default; light is available.",
+    "keyCharacteristics": [
+      "Projects come straight after the introduction, three across on wide screens.",
+      "One cyan accent for the name, actions and chart marks.",
+      "Solid coloured marks tell projects apart.",
+      "Every picture shows real data or a real screen.",
+      "Content visible on arrival, with no entrance animation."
     ],
-    "dos": ["Do draw charts and diagrams from facts already in the project data, and say when spacing or values are illustrative.", "Do keep one view of each process.", "Do record where a new image came from."],
-    "donts": ["Don't add glows, gradients, dot grids, typewriter text, stat rows or skill pills.", "Don't style a result or status like a button.", "Don't use heavy animation or oversized editorial type.", "Don't use decorative or generated imagery that could pass for evidence."]
+    "rules": [
+      {
+        "name": "The Token Rule",
+        "body": "Text and surfaces use the Tailwind colour names. Literal hex is limited to project marks and logos.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Cards use the page's own type and colours: no spaced capitals, no extra accent colours.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the order the owner set: projects ranked by importance, in one list.",
+      "Do keep all roles in one Experience section.",
+      "Do draw charts from facts already in the project data."
+    ],
+    "donts": [
+      "Don't add glows, gradients, dot grids, typewriter text, stat rows or skill pills.",
+      "Don't use heavy animation.",
+      "Don't use decorative or generated imagery that could pass for evidence."
+    ]
   }
 }

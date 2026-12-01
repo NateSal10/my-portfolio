@@ -1,21 +1,12 @@
-import { PROJECTS, PROJECT_TRACKS } from '../data/portfolioData';
+import { PROJECT_ORDER, PROJECTS } from '../data/portfolioData';
 
-const FALLBACK_TRACK = 'software';
+const rank = (project) => {
+  const position = PROJECT_ORDER.indexOf(project.id);
+  return position === -1 ? PROJECT_ORDER.length : position;
+};
 
-// A missing or misspelled track still lists the project, under software.
-const trackOf = (project) =>
-  PROJECT_TRACKS.some((track) => track.id === project.track) ? project.track : FALLBACK_TRACK;
+/** Every project, in the order the home page shows them. */
+export const ORDERED_PROJECTS = PROJECTS.toSorted((a, b) => rank(a) - rank(b));
 
-/** A track's projects, with its lead projects first and the rest in data order. */
-export function projectsIn({ id, leadWith = [] }) {
-  const rank = (project) => {
-    const position = leadWith.indexOf(project.id);
-    return position === -1 ? leadWith.length : position;
-  };
-  return PROJECTS
-    .filter((project) => trackOf(project) === id)
-    .toSorted((a, b) => rank(a) - rank(b));
-}
-
-/** Projects with a case study, in the order the home page shows them. */
-export const CASE_STUDY_ORDER = PROJECT_TRACKS.flatMap(projectsIn).filter((project) => !project.noPage);
+/** Projects with a case study, in the same order. */
+export const CASE_STUDY_ORDER = ORDERED_PROJECTS.filter((project) => !project.noPage);

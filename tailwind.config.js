@@ -6,6 +6,7 @@ export default {
     extend: {
       colors: {
         paper: token('paper'),
+        sheet: token('sheet'),
         wash: token('wash'),
         ink: token('ink'),
         muted: token('muted'),

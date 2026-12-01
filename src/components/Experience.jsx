@@ -18,13 +18,11 @@ function Role({ job }) {
   );
 }
 
-/** One group of roles. A job without a `track` is listed with the security roles. */
-export default function Experience({ id = 'experience', title = 'Experience', track = 'security' }) {
-  const jobs = EXPERIENCE.filter((job) => (job.track ?? 'security') === track);
+export default function Experience() {
   return (
-    <Section id={id} title={title}>
+    <Section id="experience" title="Experience">
       <ol>
-        {jobs.map((job) => <Role key={`${job.company}-${job.title}`} job={job} />)}
+        {EXPERIENCE.map((job) => <Role key={`${job.company}-${job.title}`} job={job} />)}
       </ol>
     </Section>
   );

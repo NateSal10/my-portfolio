@@ -51,7 +51,7 @@ export default function ProjectCover({ project, presentation }) {
       if (!project.watchlist) return null;
       return (
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-          <Panel caption={caption}><Watchlist watchlist={project.watchlist} className="" /></Panel>
+          <Panel caption={caption}><Watchlist watchlist={project.watchlist} /></Panel>
           <ProjectFigure figure={project.figure} />
         </div>
       );

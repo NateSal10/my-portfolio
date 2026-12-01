@@ -5,9 +5,9 @@ const STORAGE_KEY = 'dm';
 
 function readStoredDark() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'true';
+    return window.localStorage.getItem(STORAGE_KEY) !== 'false';
   } catch {
-    return false;
+    return true;
   }
 }
 

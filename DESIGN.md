@@ -1,64 +1,78 @@
 ---
 name: Nathan Salman portfolio
-description: A conventional candidate page made specific by real detail of the work.
+description: A midnight-and-cyan portfolio with project cards, made specific by real detail of the work.
 colors:
-  paper: "#ffffff"
-  wash: "#f1f3f4"
-  ink: "#15171a"
-  muted: "#4b535c"
-  line: "#d5dade"
-  control: "#727b85"
-  accent: "#84461c"
-  accent-strong: "#653413"
+  paper: "#f8fafc"
+  sheet: "#ffffff"
+  wash: "#eef2f7"
+  ink: "#0f172a"
+  muted: "#475569"
+  line: "#d6dee8"
+  control: "#64748b"
+  accent: "#155e75"
+  accent-strong: "#0e4558"
   accent-ink: "#ffffff"
-  danger: "#a1241b"
-  paper-dark: "#131518"
-  wash-dark: "#1d2024"
-  ink-dark: "#eceef0"
-  muted-dark: "#b0b8c1"
-  line-dark: "#333940"
-  control-dark: "#7d8691"
-  accent-dark: "#e2a870"
-  accent-strong-dark: "#f0c398"
-  accent-ink-dark: "#1b1007"
-  danger-dark: "#ffa399"
+  danger: "#b91c1c"
+  paper-dark: "#030712"
+  sheet-dark: "#0c1322"
+  wash-dark: "#121b2e"
+  ink-dark: "#f1f5f9"
+  muted-dark: "#a3b1c6"
+  line-dark: "#1f2a3d"
+  control-dark: "#6b7a93"
+  accent-dark: "#67e8f9"
+  accent-strong-dark: "#a5f3fc"
+  accent-ink-dark: "#04141a"
+  danger-dark: "#fca5a5"
+  mark-red: "#b91c1c"
+  mark-orange: "#c2410c"
+  mark-teal: "#0f766e"
+  mark-blue: "#0369a1"
+  mark-amber: "#a16207"
+  mark-green: "#15803d"
+  mark-slate: "#475569"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "2.75rem"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    fontSize: "4.5rem"
+    fontWeight: 900
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
   display-small:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontSize: "3rem"
+    fontWeight: 900
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "2.5rem"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.02em"
-  lead:
+  page-title-small:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "2rem"
     fontWeight: 700
-    lineHeight: 1.375
-  compact:
-    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.375
+    lineHeight: 1.15
   headline:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.25
+  lead:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.375
   title:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.375
+  card-title:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 700
     lineHeight: 1.375
   body:
@@ -66,6 +80,11 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
+  compact:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -76,18 +95,20 @@ typography:
     fontWeight: 500
 rounded:
   DEFAULT: "4px"
+  lg: "8px"
+  xl: "12px"
+  2xl: "16px"
 spacing:
   xs: "8px"
   sm: "12px"
-  md: "20px"
+  md: "16px"
   lg: "32px"
   xl: "48px"
-  section: "64px"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-ink}"
-    rounded: "{rounded.DEFAULT}"
+    rounded: "{rounded.xl}"
     padding: "0 20px"
     height: "44px"
   button-primary-hover:
@@ -95,11 +116,16 @@ components:
   button-secondary:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.DEFAULT}"
+    rounded: "{rounded.xl}"
     padding: "0 20px"
     height: "44px"
   button-secondary-hover:
     backgroundColor: "{colors.wash}"
+  card:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.2xl}"
+    padding: "16px"
   field:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -115,91 +141,93 @@ components:
 
 ## Overview
 
-**Creative North Star: "The working record"**
+**Creative North Star: "The night shift record"**
 
-A familiar single-column portfolio that earns attention through specifics: real event IDs, technique IDs, scores and captures of working software. Calm, dense enough to scan, and quiet about itself. The palette comes from the portrait: shirt ink, steel rails and the atrium's timber.
+Midnight ground, a two-tone name in cyan and project cards that can be taken in quickly, backed by specifics: technique IDs, event IDs, scores and captures of working software. Dark is the default; light is available.
 
 **Key Characteristics:**
-- Conventional order and navigation.
-- Hairline rules instead of cards.
-- One accent, used for actions and chart marks.
+- Projects come straight after the introduction, three across on wide screens.
+- One cyan accent for the name, actions and chart marks.
+- Solid coloured marks tell projects apart.
 - Every picture shows real data or a real screen.
 - Content visible on arrival, with no entrance animation.
 
 ## Colors
 
-A cool neutral ground with one timber-brown accent. Dark mode swaps each token for its `-dark` value through `data-theme="dark"` in `src/index.css`.
+Dark values are the `-dark` tokens, applied through `data-theme="dark"` in `src/index.css`.
 
 ### Primary
-- **Timber** (accent): primary buttons, links, focus outline, text selection and chart bars. `accent-strong` is its hover.
+- **Signal cyan** (accent): the surname, primary buttons, links, focus outline, text selection and chart bars.
 
 ### Neutral
-- **Cool paper** (paper) and **steel wash** (wash): page ground and figure panels.
-- **Shirt ink** (ink): text and the heavy rule under a project group.
-- **Slate** (muted): dates, roles, captions and tool lists.
-- **Hairline** (line): dividers. **Rail steel** (control): input, button and table-head borders.
-- **Signal red** (danger): form errors only.
+- **Ground** (paper), **card** (sheet) and **panel** (wash).
+- **Ink** (ink) and **slate** (muted): text and secondary text.
+- **Hairline** (line) and **control** (control): dividers and input or button borders.
+- **Error red** (danger): form errors only.
+
+### Project marks
+The `mark-` colours fill the small icon tile on each project card, behind a white icon. The Microsoft mark keeps its brand colours on a neutral tile.
 
 ### Named Rules
-**The Token Rule.** Components use the Tailwind colour names, never literal hex. The one exception is the Microsoft mark, which keeps its brand colours.
+**The Token Rule.** Text and surfaces use the Tailwind colour names. Literal hex is limited to project marks and logos.
 
 ## Typography
 
 **Display and body:** Schibsted Grotesk. **Identifiers:** JetBrains Mono.
 
 ### Hierarchy
-- **Display:** the name on the home page; display-small on phones, for the name and case study titles.
-- **Page title:** case study titles from 768px.
-- **Headline:** section and project-group headings.
-- **Lead:** the headline result of a case study.
-- **Title:** role, project and subsection names.
+- **Display:** the two-line name; display-small on phones.
+- **Page title:** case study titles (page-title-small on phones).
+- **Headline:** section headings.
+- **Title** and **card-title:** role, subsection and project names.
 - **Body:** prose capped near 58 to 62 characters.
-- **Compact:** figures, tables and navigation.
+- **Compact:** card summaries, figures, tables and navigation.
 - **Label:** dates, captions and tool lists. Nothing is smaller than this.
-- **Identifier:** Windows event IDs and ATT&CK IDs.
+- **Identifier:** event IDs and technique IDs.
 
 ### Named Rules
-**The No Eyebrow Rule.** No small label sits above a heading.
-**The Proportional Figures Rule.** Decimals use proportional figures; tabular figures open gaps around the point in this face.
+**The One Voice Rule.** Cards use the page's own type and colours: no spaced capitals, no extra accent colours.
 
 ## Layout
 
-A 70rem page with 20px side padding on phones and 32px from 640px. From 768px, sections put the heading in an 11rem left rail that stays in view. From 1024px, a project places text beside a 20rem figure; below that the figure follows the summary. Interactive targets are at least 44px tall.
+A 74rem page with 20px side padding on phones and 32px from 640px. The project grid is one column on phones, two from 640px and three from 1024px. Other sections put the heading in an 11rem left rail from 768px. The credential cards sit at the top of the page: an 18rem third column beside the portrait from 1280px, otherwise a row under the introduction (stacked on phones). Interactive targets are at least 44px tall.
 
 ## Elevation & Depth
 
-Flat. Depth comes from hairlines and the wash tint. There are no shadows or gradients.
+Flat. Cards are separated by a hairline and a slightly lighter surface; hover changes the border to the accent. No shadows, glows or gradients.
 
 ## Shapes
 
-4px corners throughout. No pills, no circles except list markers.
+16px on cards, 12px on buttons and icon tiles, 8px on the logo plate, 4px on inputs and figure panels.
 
 ## Components
 
-### Buttons
-Primary is filled timber; secondary is outlined in rail steel. Selected toggles take the primary colours plus an underline so selection survives forced-colour modes.
+### Project card
+Mark, title and date; role; three lines of summary; three tools with a count of the rest; case study and live links. The whole card opens the case study.
 
-### Links
-Underlined, in timber, with a 44px hit area.
+### Credential cards
+Compact. Education shows degree, school, GPA (in the accent) and expected date. Certifications lists each with its logo or a check.
+
+### Buttons
+Primary is filled cyan; secondary is outlined. Selected toggles take the primary colours plus an underline.
 
 ### Inputs
-Visible label above, rail-steel border, error text below in signal red.
+Visible label above, control border, error text below in error red.
 
 ### Navigation
 Sticky header with name, section links and theme toggle; a labelled menu button below 768px that closes on Escape.
 
 ### Project figure
-A wash panel with a caption below, drawn from data: flow, bars, threshold, technique list, control list or capture. Add a project's figure in `src/data/portfolioData.jsx`.
+A panel with a caption, drawn from data: flow, bars, threshold, technique list, control list or capture. Used on case study pages.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw charts and diagrams from facts already in the project data, and say when spacing or values are illustrative.
-- **Do** keep one view of each process.
-- **Do** record where a new image came from.
+- **Do** keep the order the owner set: projects ranked by importance, in one list.
+- **Do** keep all roles in one Experience section.
+- **Do** draw charts from facts already in the project data.
 
 ### Don't:
 - **Don't** add glows, gradients, dot grids, typewriter text, stat rows or skill pills.
-- **Don't** style a result or status like a button.
-- **Don't** use heavy animation or oversized editorial type.
+- **Don't** use heavy animation.
 - **Don't** use decorative or generated imagery that could pass for evidence.

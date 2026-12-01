@@ -54,9 +54,8 @@ export default function Portfolio() {
       <SiteHeader isDark={isDark} onToggleTheme={toggleTheme} />
       <main id="main" className="page">
         <Intro />
-        <Experience />
         <Projects onOpen={setOpenId} />
-        <Experience id="other-experience" title="Other experience" track="other" />
+        <Experience />
         <Skills />
         <About />
         <Contact />

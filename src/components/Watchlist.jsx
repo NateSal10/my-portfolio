@@ -1,7 +1,7 @@
 /** The Windows events a monitoring project watches, and the thresholds that raise an alert. */
-export default function Watchlist({ watchlist, className = 'mt-5 max-w-[34rem]' }) {
+export default function Watchlist({ watchlist }) {
   return (
-    <div className={className}>
+    <div>
       <table className="w-full border-collapse text-left text-[0.9375rem]">
         <caption className="pb-2 text-left font-medium">{watchlist.caption}</caption>
         <thead>

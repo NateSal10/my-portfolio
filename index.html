@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%2384461c'/><text x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'>NS</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%23155e75'/><text x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'>NS</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Nathan Salman — Cybersecurity student at UW building AI compliance tools, penetration tests, and full-stack security applications." />
     <meta property="og:title" content="Nathan Salman — Cybersecurity & Software Portfolio" />
@@ -16,14 +16,14 @@
     <meta name="twitter:description" content="UW Informatics student specializing in cybersecurity | AI Compliance Copilot · Penetration Testing · Incident Response" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <title>Nathan Salman — Cybersecurity & Software Portfolio</title>
     <script>
-      // Apply a saved dark preference before first paint.
+      // Dark unless the visitor chose light; applied before first paint.
       try {
-        if (localStorage.getItem('dm') === 'true') document.documentElement.dataset.theme = 'dark';
+        if (localStorage.getItem('dm') !== 'false') document.documentElement.dataset.theme = 'dark';
       } catch {
-        // Storage blocked: the page stays in the default light theme.
+        document.documentElement.dataset.theme = 'dark';
       }
     </script>
   </head>

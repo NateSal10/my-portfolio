@@ -16,7 +16,7 @@ Nathan Salman's personal portfolio. Success is a security team reading the work,
 
 ## Positioning
 
-Detection work leads: 15+ new detection rules in Rapid7 InsightIDR during a security internship at Velera, daily alert triage across SIEM, EDR and email security tools, and detections mapped to MITRE ATT&CK, backed by the Windows monitoring and incident response projects.
+Detection work leads: 15+ new detection rules in Rapid7 InsightIDR during a security internship at Velera, daily alert triage across SIEM, EDR and email security tools, and detections mapped to MITRE ATT&CK. Projects are ordered by the owner's view of importance and relevance: one list with the Microsoft-sponsored compliance capstone first and Windows monitoring last.
 
 ## Operating Context
 
@@ -28,14 +28,14 @@ Reviewers arrive from a resume, application, LinkedIn or GitHub, on desktop or p
 - Seven projects. Content lives in `src/data/portfolioData.jsx` and `src/data/caseStudyPresentation.js`; new project items are appended there.
 - React, Vite, Tailwind CSS 3, framer-motion, lucide-react. Deployed on Vercel.
 - Contact form posts to the existing Formspree endpoint. Resume is an external Google Docs link.
-- Dark and light modes, with the choice remembered. Light is the default since the 2026-11 redesign.
+- Dark and light modes, with the choice remembered. Dark is the default.
 
 ## Brand Commitments
 
 - Name: Nathan Salman. Existing portrait (`public/nathan.webp`). First-person voice.
-- The previous glow-and-gradient identity is replaced and not binding.
-- Chosen by the owner: a conventional, familiar portfolio structure, executed carefully so it does not look generic or machine-made.
-- Avoid heavy animation and oversized editorial type.
+- Chosen by the owner: a blend of the earlier dark look (two-tone name, project cards visible without much scrolling) with the readable redesign, carefully executed so it does not look generic or machine-made.
+- Education and certifications appear as cards with the CompTIA mark, at the top of the home page. All roles stay in one Experience section.
+- Avoid heavy animation.
 
 ## Evidence on Hand
 

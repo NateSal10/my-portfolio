@@ -1,17 +1,22 @@
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
-export const NAV_ITEMS = ["Experience", "Projects", "Skills", "About", "Contact"];
+export const NAV_ITEMS = ["Projects", "Experience", "Skills", "About", "Contact"];
 
-// Home page groups. A project without a `track` is listed under software.
-export const PROJECT_TRACKS = [
-  { id: "security", title: "Security work", leadWith: ["windows-monitoring", "zero-day-response"] },
-  { id: "software", title: "Software" }
+// Display order, by importance and relevance. A project not named here is listed
+// after these, in data order.
+export const PROJECT_ORDER = [
+  "compliance-copilot",
+  "zero-day-response",
+  "pentest",
+  "homesphere-erm",
+  "trading-simulator",
+  "student-data-system",
+  "windows-monitoring"
 ];
 
 export const PROJECTS = [
   {
     id: "compliance-copilot",
-    track: "security",
     figure: {
       type: "flow",
       caption: "From requirement to tracked work",
@@ -51,7 +56,6 @@ export const PROJECTS = [
   },
   {
     id: "homesphere-erm",
-    track: "security",
     screenshots: [
       { src: "/screenshots/homesphere-raci.png", caption: "RACI matrix — five prioritized risks mapped to 11 organizational roles" }
     ],
@@ -91,7 +95,6 @@ export const PROJECTS = [
   },
   {
     id: "trading-simulator",
-    track: "software",
     figure: {
       type: "image", src: "/screenshots/practice-chart.png", width: 1408, height: 720,
       alt: "TradeForge practice mode: a candlestick chart with Asia, London and New York session overlays",
@@ -166,7 +169,6 @@ export const PROJECTS = [
   },
   {
     id: "zero-day-response",
-    track: "security",
     figure: {
       type: "techniques",
       caption: "Selected MITRE ATT&CK techniques from the exercise",
@@ -205,7 +207,6 @@ export const PROJECTS = [
   },
   {
     id: "pentest",
-    track: "security",
     figure: {
       type: "bars",
       caption: "CVSS score of each finding, out of 10",
@@ -244,7 +245,6 @@ export const PROJECTS = [
   },
   {
     id: "windows-monitoring",
-    track: "security",
     figure: {
       type: "threshold",
       caption: "How the brute-force rule fires (spacing is illustrative)",
@@ -295,7 +295,6 @@ export const PROJECTS = [
   },
   {
     id: "student-data-system",
-    track: "software",
     figure: {
       type: "list",
       caption: "Security controls in the app",
@@ -361,7 +360,6 @@ export const EXPERIENCE = [
   {
     title: "Public Relations Officer",
     company: "Husky Table Tennis Club",
-    track: "other",
     location: "Seattle, WA",
     period: "January 2024 – Present",
     type: "Club Officer",
@@ -373,7 +371,6 @@ export const EXPERIENCE = [
   {
     title: "Tennis Shop Associate",
     company: "Avanti Sports Seattle",
-    track: "other",
     location: "Seattle, WA",
     period: "December 2023 – June 2026",
     type: "Part-Time",
@@ -385,7 +382,6 @@ export const EXPERIENCE = [
   {
     title: "IT Support & Front Desk Associate",
     company: "Mill Creek Tennis Club",
-    track: "other",
     location: "Mill Creek, WA",
     period: "January 2019 – June 2026",
     type: "Part-Time",

@@ -2,32 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colours come from the portrait: shirt ink, steel rails and the atrium's timber. */
+/* Blend: the earlier midnight-and-cyan look on the flat, readable system. Dark is the default. */
 :root {
-  --paper: #ffffff;
-  --wash: #f1f3f4;
-  --ink: #15171a;
-  --muted: #4b535c;
-  --line: #d5dade;
-  --control: #727b85;
-  --accent: #84461c;
-  --accent-strong: #653413;
+  --paper: #f8fafc;
+  --sheet: #ffffff;
+  --wash: #eef2f7;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #d6dee8;
+  --control: #64748b;
+  --accent: #155e75;
+  --accent-strong: #0e4558;
   --accent-ink: #ffffff;
-  --danger: #a1241b;
+  --danger: #b91c1c;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --paper: #131518;
-  --wash: #1d2024;
-  --ink: #eceef0;
-  --muted: #b0b8c1;
-  --line: #333940;
-  --control: #7d8691;
-  --accent: #e2a870;
-  --accent-strong: #f0c398;
-  --accent-ink: #1b1007;
-  --danger: #ffa399;
+  --paper: #030712;
+  --sheet: #0c1322;
+  --wash: #121b2e;
+  --ink: #f1f5f9;
+  --muted: #a3b1c6;
+  --line: #1f2a3d;
+  --control: #6b7a93;
+  --accent: #67e8f9;
+  --accent-strong: #a5f3fc;
+  --accent-ink: #04141a;
+  --danger: #fca5a5;
   color-scheme: dark;
 }
 
@@ -79,7 +81,7 @@
 
 @layer components {
   .page {
-    @apply mx-auto w-full max-w-[70rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[74rem] px-5 sm:px-8;
   }
 
   /* Inline-level link with a touch-sized hit area. */
@@ -88,7 +90,7 @@
   }
 
   .button {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded border px-5 font-medium transition-colors;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl border px-5 font-medium transition-colors;
   }
 
   .button-primary {

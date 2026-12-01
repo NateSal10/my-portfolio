@@ -22,10 +22,11 @@ export const ABOUT_PARAGRAPHS = [
 export const EDUCATION = {
   degree: 'B.S. Informatics — Cybersecurity',
   school: 'University of Washington',
-  detail: 'GPA 3.86 · Expected June 2027',
+  gpa: '3.86',
+  expected: 'Expected Jun 2027',
 };
 
 export const CERTIFICATIONS = [
-  { name: 'CompTIA Security+', detail: 'Issued May 2026' },
+  { name: 'CompTIA Security+', detail: 'Issued May 2026', logo: '/comptia-logo.svg' },
   { name: 'Cybersecurity Certificate', detail: 'Purdue / Simplilearn · August 2025' },
 ];
