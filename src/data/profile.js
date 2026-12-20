@@ -8,7 +8,7 @@ export const PROFILE = {
   email: 'nathansalman10@gmail.com',
   linkedin: { href: 'https://www.linkedin.com/in/nathan-e-salman', label: 'linkedin.com/in/nathan-e-salman' },
   github: { href: 'https://github.com/NateSal10', label: 'github.com/NateSal10' },
-  resumeUrl: 'https://docs.google.com/document/d/1BW5IYufl3V8Y4Fyp1LWWboyN8RkXFlUX6g6bCv54iQw/preview',
+  resumeUrl: '/nathan-salman-resume.pdf',
   contactEndpoint: 'https://formspree.io/f/xpwzggqb',
   contactInvitation: 'Whether you have a role, a project, or just want to connect, my inbox is always open.',
 };
