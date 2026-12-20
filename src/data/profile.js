@@ -14,7 +14,7 @@ export const PROFILE = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  'I’m studying Informatics at the University of Washington with a specialization in cybersecurity, graduating in June 2027. I’m really interested in where security engineering meets automation, so I love building tools that help teams move fast without compromising on security.',
+  'I’m studying Informatics at the University of Washington with a specialization in cybersecurity, graduating in March 2027. I’m really interested in where security engineering meets automation, so I love building tools that help teams move fast without compromising on security.',
   'During my information security internship at Velera, I built 15+ detection rules in Rapid7 InsightIDR, triaged alerts across SIEM, EDR, and email security tools, and mapped detections to MITRE ATT&CK. I also completed a Microsoft-sponsored compliance capstone that achieved 80% accuracy in automated gap detection and cut manual review time by weeks per regulation.',
   'Outside of security, you’ll usually find me on the tennis court. I love playing with friends and competing in my local USTA league. When I’m not playing sports, I enjoy getting creative in the kitchen and learning new recipes.',
 ];
@@ -23,7 +23,7 @@ export const EDUCATION = {
   degree: 'B.S. Informatics — Cybersecurity',
   school: 'University of Washington',
   gpa: '3.86',
-  expected: 'Expected Jun 2027',
+  expected: 'Expected March 2027',
 };
 
 export const CERTIFICATIONS = [
