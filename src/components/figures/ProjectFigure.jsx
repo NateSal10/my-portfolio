@@ -1,5 +1,4 @@
-import AccessFigure from './AccessFigure';
-import GapTree from './GapTree';
+import ProjectArt from './ProjectArt';
 
 /** Horizontal bars on one shared scale; every value is printed beside its label. */
 function BarsFigure({ rows, max }) {
@@ -57,7 +56,6 @@ function ListFigure({ items }) {
 }
 
 const FIGURES = {
-  access: AccessFigure,
   bars: BarsFigure,
   list: ListFigure,
   techniques: TechniquesFigure,
@@ -70,6 +68,7 @@ const CAPTIONS = {
   pentest: 'CVSS score of each finding, out of 10.',
   'homesphere-erm': 'The heatmap in the live tool.',
   'trading-simulator': 'Practice mode, with the session overlays on.',
+  'security-plus-portal': 'Saving an exam and coming back to it. The number of questions is illustrative.',
   'student-data-system': 'The security controls in the app.',
   'windows-monitoring': 'The brute-force rule.',
 };
@@ -79,12 +78,12 @@ export default function ProjectFigure({ project, className = '' }) {
   const { figure, id } = project;
   const Figure = FIGURES[figure?.type];
   let content = null;
-  if (id === 'compliance-copilot') content = <div className="h-56 bg-sheet md:h-72"><GapTree /></div>;
+  if (!figure) content = <div className="aspect-video rounded-sm bg-sheet"><ProjectArt project={project} /></div>;
   else if (figure?.type === 'image') {
     content = <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} className="h-auto w-full" />;
   } else if (Figure) content = <div className="bg-sheet p-6 md:p-10"><Figure {...figure} /></div>;
   if (!content) return null;
-  const width = figure?.type === 'image' ? 'max-w-[60rem]' : 'max-w-[52rem]';
+  const width = figure?.type === 'image' ? 'max-w-[60rem]' : figure ? 'max-w-[52rem]' : 'max-w-[44rem]';
   return (
     <figure className={`${width} ${className}`}>
       {content}

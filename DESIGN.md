@@ -54,7 +54,8 @@ Dark is the default. Light is available. Values live in `src/index.css`.
 
 - **Tokens only.** No literal colours in components.
 - **Amber means "look here".** It marks the one thing that matters inside a project picture (the gap, the worst score, the fifth failed logon). Never on buttons, links, headings or backgrounds.
-- **Each project shows its own evidence.** Pictures in `src/components/figures/` are drawn from that project's data or are captures of the real tool. No icons standing in for projects.
+- **Projects are one plain grid.** Two columns, every tile the same size: preview, title, kind and date, one sentence (`blurb`). A live link sits on the title line. No tile is wider than another.
+- **Previews are one set.** All are drawn in `src/components/figures/ProjectArt.jsx` on a 480 by 270 frame with 44 units of side margin: thin grey lines, 15-unit labels, amber on one thing. They come from the project's own data or are captures of the real tool. No icons or word lists standing in for projects.
 - **One playful piece.** The string bed in the About section. It moves only when touched and stays still under reduced motion.
 - **Flat.** One ground colour, sections separated by space. No bands, hairline dividers, shadows, glows, gradients or rounded cards.
 - **One typeface.** Libre Franklin at 400, 500 and 600. No monospace.

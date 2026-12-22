@@ -1,5 +1,6 @@
 // Every fact here comes from Nathan's resume (public/nathan-salman-resume.pdf) or his project
 // write-ups. Where the two overlap, the resume wins. See PRODUCT.md for the writing rules.
+// `blurb` is the one sentence on the home page; `summary` opens the case study.
 
 export const NAV_ITEMS = ['Projects', 'Experience', 'Skills', 'About', 'Contact'];
 
@@ -24,6 +25,7 @@ export const PROJECTS = [
     sponsor: 'Microsoft',
     period: 'Jan to Jun 2026',
     tags: ['Azure OpenAI', 'Azure DevOps', 'Copilot Studio', 'Python'],
+    blurb: 'Reads EU regulations, finds the control gaps, and files the fixes in Azure DevOps.',
     summary: 'Five AI agents read hundreds of pages of EU regulations, find the control gaps, and file the fixes in Azure DevOps. I built the agent people talk to and the logic that turns a gap into a ticket.',
     problemTitle: 'The manual way',
     problem: 'Someone reads the regulation, works out which security controls are missing, and writes up the work by hand. For EU regulations that took months.',
@@ -55,6 +57,7 @@ export const PROJECTS = [
     kind: 'ThinkCyber UW tabletop challenge',
     period: 'Nov 2025',
     tags: ['MITRE ATT&CK', 'Splunk SPL', 'PCI DSS'],
+    blurb: 'Five of us investigated a simulated breach, then presented our response plan to judges.',
     summary: 'Five of us worked a simulated breach at a fintech company: a webshell, SQL injection, and a DLL hijack. Then we presented a response plan to a panel of judges.',
     figure: {
       type: 'techniques',
@@ -89,7 +92,8 @@ export const PROJECTS = [
     kind: 'Black-box test in a sandbox',
     period: 'Jul 2025',
     tags: ['Burp Suite', 'Nmap', 'Dirb', 'OWASP Top 10'],
-    summary: 'I tested a deliberately vulnerable web app with no inside knowledge of it. Four findings, each scored, proven, and written up with a fix.',
+    blurb: 'Four findings in a deliberately vulnerable app, each scored and written up with a fix.',
+    summary: 'I tested a deliberately vulnerable web app with no inside knowledge of it. Four findings, each scored and written up with a fix.',
     figure: {
       type: 'bars',
       max: 10,
@@ -120,6 +124,7 @@ export const PROJECTS = [
     kind: 'Enterprise risk management course',
     period: 'Jan to Mar 2026',
     tags: ['JavaScript', 'Firebase', 'HIPAA', 'CCPA', 'GDPR'],
+    blurb: 'Fifteen risks for a made-up robotics company on a live heatmap, with owners for the top five.',
     summary: 'A working risk register for a made-up company that puts robots in people’s homes. Fifteen risks sit on a live heatmap, and the dashed line marks what the company won’t accept.',
     liveUrl: 'https://homesphere-92352.web.app/',
     figure: {
@@ -155,6 +160,7 @@ export const PROJECTS = [
     kind: 'My own project, still building',
     period: 'Mar 2026 to now',
     tags: ['React', 'Lightweight Charts', 'Firebase Auth'],
+    blurb: 'Replay old market days candle by candle, with orders that fill at the real price.',
     summary: 'Replay old market days one candle at a time and trade them with orders that fill at the real price. I built it because TradingView’s replay is read-only.',
     liveUrl: 'https://es-trading-academy.vercel.app/',
     figure: {
@@ -188,14 +194,8 @@ export const PROJECTS = [
     kind: 'ThinkCyber UW',
     period: 'Feb 2026 to now',
     tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+    blurb: 'Where our club’s Security+ students take exams, save them halfway, and pick them up later.',
     summary: 'The site our club’s Security+ students study on. They can save an exam halfway, come back to it, and see how they’re doing. 50+ people use it.',
-    figure: {
-      type: 'access',
-      rows: [
-        { who: 'Students', can: 'Save and resume exams, schedule classes, track progress' },
-        { who: 'Admins', can: 'Admin actions, enforced by role in the API' },
-      ],
-    },
     solutionTitle: 'What I worked on',
     solution: 'I co-developed the portal for the Security+ prep course I run at ThinkCyber. I also separated course enrollment from club onboarding, so joining the club and joining the class are two different things.',
     detailTitle: 'Details',
@@ -211,6 +211,7 @@ export const PROJECTS = [
     kind: 'Full-stack web app',
     period: 'Sep to Dec 2024',
     tags: ['Flask', 'Python', 'MySQL'],
+    blurb: 'Replaced open spreadsheets with logins, roles, and faster lookups for 200+ users.',
     summary: 'A records app for 200+ users that replaced spreadsheets any staff member could open. Logins, roles, and queries about 40% faster.',
     figure: {
       type: 'list',
@@ -233,6 +234,7 @@ export const PROJECTS = [
     kind: 'Course lab, PowerShell',
     period: 'Jun 2025',
     tags: ['PowerShell', 'Windows events', 'NIST CSF', 'Splunk'],
+    blurb: 'Reads Windows event logs and raises an alert when logons start to look like an attack.',
     summary: 'A script that reads Windows event logs and speaks up when something looks wrong. It caught a simulated brute-force attack 12 seconds after the fifth failed logon.',
     figure: {
       type: 'threshold',
