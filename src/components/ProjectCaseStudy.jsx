@@ -1,47 +1,28 @@
 import { useEffect, useRef } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import ProjectFigure from './figures/ProjectFigure';
-import ProjectMeta from './ProjectMeta';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { CASE_STUDY_PRESENTATION } from '../data/caseStudyPresentation';
+import ProjectCover from './case-study/Covers';
+import { Context, Contribution, Features, Notes, Results, SystemFlow, TechnicalDetail } from './case-study/CaseSections';
 import ScreenshotGallery from './case-study/ScreenshotGallery';
 import ThemeToggle from './ThemeToggle';
-import Watchlist from './Watchlist';
 
-const prose = 'max-w-[52ch]';
-
-function Part({ title, children }) {
-  return (
-    <section className="mt-12 md:mt-14">
-      <h2 className="text-2xl font-semibold leading-tight tracking-[-0.015em]">{title}</h2>
-      <div className="mt-3">{children}</div>
-    </section>
-  );
+/** The in-page links, limited to sections this project actually has. */
+function pageLinks(project) {
+  return [
+    ['context', 'Context'],
+    project.screenshots?.length && ['screens', 'Screens'],
+    project.architecture && ['system', 'How it fits together'],
+    project.techDetails?.length && ['detail', 'Technical detail'],
+    ['results', 'Results'],
+  ].filter(Boolean);
 }
 
-function Bullets({ items }) {
-  return (
-    <ul className={`${prose} list-disc space-y-1.5 pl-5`}>
-      {items.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-  );
-}
-
-function Details({ rows }) {
-  return (
-    <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
-      {rows.map((row) => (
-        <div key={row.label} className="sm:contents">
-          <dt className="font-medium">{row.label}</dt>
-          <dd className={prose}>{row.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** One project's page. Every part after the summary is optional, so projects can differ. */
 export default function ProjectCaseStudy({ project, onBack, onNext, nextProject, isDark, onToggleTheme }) {
   const heading = useRef(null);
-  const story = useRef(null);
+  // A newly added project may not have presentation notes yet.
+  const presentation = CASE_STUDY_PRESENTATION[project.id] ?? {};
+  const meta = [presentation.category, project.status, project.period].filter(Boolean).join(' · ');
+  const tags = project.tags?.join(', ');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -50,43 +31,69 @@ export default function ProjectCaseStudy({ project, onBack, onNext, nextProject,
 
   return (
     <div>
-      {/* A button, not a hash link: the address bar's hash names the open project. */}
-      <button type="button" className="skip-link" onClick={() => story.current?.focus()}>Skip to the project story</button>
-      <header className="sticky top-0 z-40 bg-paper">
+      <a href="#case-context" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        Skip to the project story
+      </a>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper">
         <nav aria-label="Case study" className="page flex h-16 items-center justify-between gap-3">
+          <button type="button" className="link" onClick={onBack}>
+            <ArrowLeft size={18} aria-hidden="true" /> Back to portfolio
+          </button>
+          <div className="flex items-center gap-2">
+            <a href="#case-results" className="link">Results</a>
+            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+          </div>
+        </nav>
+      </header>
+      <main className="page">
+        <div className="py-10 md:py-14">
+          <h1 ref={heading} tabIndex={-1} className="max-w-[24ch] text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] outline-none md:text-[2.5rem]">
+            {project.title}
+          </h1>
+          <p className="mt-3 text-muted">{meta}</p>
+          <p className="mt-4 max-w-[60ch] text-lg">{presentation.intro ?? project.summary}</p>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link mt-2">
+              Visit the live project <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
+          <ProjectCover project={project} presentation={presentation} />
+        </div>
+        <div className="grid gap-8 border-t border-line py-10 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-12">
+          <aside className="md:sticky md:top-24 md:self-start">
+            <nav aria-label="On this page">
+              <ul className="flex flex-wrap gap-x-5 md:block">
+                {pageLinks(project).map(([id, label]) => (
+                  <li key={id}><a href={`#case-${id}`} className="link text-[0.9375rem]">{label}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <p className="mt-4 hidden text-sm text-muted md:block">{tags}</p>
+          </aside>
+          <div className="min-w-0">
+            <Context project={project} />
+            {project.screenshots?.length > 0 && <ScreenshotGallery screenshots={project.screenshots} />}
+            {project.architecture && <SystemFlow architecture={project.architecture} />}
+            {project.techDetails?.length > 0 && <TechnicalDetail details={project.techDetails} />}
+            {project.featureCards && <Features features={project.featureCards} />}
+            {(project.individualContributions || project.teamProcess) && (
+              <Contribution individual={project.individualContributions} team={project.teamProcess} />
+            )}
+            <Results highlight={presentation.highlight} outcomes={project.outcomes} stats={project.stats} />
+            {project.takeaways && <Notes id="takeaways" title="Takeaways" items={project.takeaways} />}
+            {project.nextSteps && <Notes id="next-steps" title="Next steps" items={project.nextSteps} />}
+            <p className="mt-8 text-sm text-muted md:hidden">{tags}</p>
+          </div>
+        </div>
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
           <button type="button" className="link" onClick={onBack}>
             <ArrowLeft size={18} aria-hidden="true" /> All projects
           </button>
-          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
-        </nav>
-      </header>
-      <main className="page pb-16 pt-6 md:pt-10">
-        <h1 ref={heading} tabIndex={-1} className="max-w-[16ch] text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.035em] outline-none md:text-[3.5rem]">
-          {project.title}
-        </h1>
-        <ProjectMeta project={project} className="mt-4" />
-        <p className="mt-4 max-w-[46ch] text-xl leading-normal md:text-[1.375rem]">{project.summary}</p>
-        {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link mt-2">Try it live</a>
-        )}
-        <ProjectFigure project={project} className="mt-9" />
-        <div ref={story} tabIndex={-1} className="outline-none">
-          {project.problem && <Part title={project.problemTitle}><p className={prose}>{project.problem}</p></Part>}
-          {project.solution && <Part title={project.solutionTitle}><p className={prose}>{project.solution}</p></Part>}
-          {project.contribution && <Part title={project.contributionTitle}><p className={prose}>{project.contribution}</p></Part>}
-          {project.screenshots?.length > 0 && <ScreenshotGallery screenshots={project.screenshots} />}
-          {project.watchlist && <Part title="What it listens for"><Watchlist watchlist={project.watchlist} /></Part>}
-          {project.techDetails?.length > 0 && <Part title={project.detailTitle}><Details rows={project.techDetails} /></Part>}
-          {project.outcomes?.length > 0 && <Part title={project.outcomesTitle}><Bullets items={project.outcomes} /></Part>}
-          {project.takeaways?.length > 0 && <Part title="What I learned"><Bullets items={project.takeaways} /></Part>}
-          {project.tags?.length > 0 && <p className="mt-12 text-muted">Made with {project.tags.join(', ')}.</p>}
-        </div>
-        <footer className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-line pt-6">
-          <p>
-            <span className="text-muted">Next: </span>
-            <button type="button" className="link text-xl" onClick={onNext}>{nextProject.title}</button>
-          </p>
-          <button type="button" className="link" onClick={onBack}>All projects</button>
+          {nextProject && (
+            <button type="button" className="link text-right" onClick={onNext}>
+              Next: {nextProject.title} <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+            </button>
+          )}
         </footer>
       </main>
     </div>

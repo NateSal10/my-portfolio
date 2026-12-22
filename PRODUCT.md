@@ -16,7 +16,7 @@ Nathan Salman's personal portfolio. Success is a security team reading the work,
 
 ## Positioning
 
-Detection work leads: 15+ production detection rules at Velera (phishing in Proofpoint, unauthorized VPN use in Rapid7 InsightIDR, data loss prevention), 10 to 30 alerts investigated a week, and rules mapped to MITRE ATT&CK. Projects are ordered by the owner's view of importance and relevance: one list with the Microsoft-sponsored compliance capstone first and Windows monitoring last.
+Detection work leads: 15+ new detection rules in Rapid7 InsightIDR during a security internship at Velera, daily alert triage across SIEM, EDR and email security tools, and detections mapped to MITRE ATT&CK. Projects are ordered by the owner's view of importance and relevance: one list with the Microsoft-sponsored compliance capstone first and Windows monitoring last.
 
 ## Operating Context
 
@@ -24,29 +24,26 @@ Reviewers arrive from a resume, application, LinkedIn or GitHub, on desktop or p
 
 ## Capabilities and Constraints
 
-- Home page with about, projects, experience, skills and contact; one case study per project, reached from the home page. Each case study has its own link (`#pentest`, `#homesphere-erm`), so Back and shared links work.
-- Eight projects. Content lives in `src/data/portfolioData.jsx`; new project items are appended there.
+- Home page with about, projects, experience, skills and contact; one case study per project, reached from the home page. Case studies have no shareable URL today.
+- Seven projects. Content lives in `src/data/portfolioData.jsx` and `src/data/caseStudyPresentation.js`; new project items are appended there.
 - React, Vite, Tailwind CSS 3, framer-motion, lucide-react. Deployed on Vercel.
-- Contact form posts to the existing Formspree endpoint. The resume is `public/nathan-salman-resume.pdf`.
+- Contact form posts to the existing Formspree endpoint. Resume is an external Google Docs link.
 - Dark and light modes, with the choice remembered. Dark is the default.
 
 ## Brand Commitments
 
 - Name: Nathan Salman. Existing portrait (`public/nathan.webp`). First-person voice.
-- Chosen by the owner: dark by default, two-tone name, projects visible without much scrolling, and nothing that looks generic or machine-made. In December 2026 the owner asked for a more personal, unique design with every common AI-design tell removed; then turned down a green palette and asked for sleek, clean and simple. `DESIGN.md` is the answer to that and awaits sign-off. The previous look (midnight and cyan, bordered cards) is on `main` at `5b2e227`.
-- Education and certifications sit at the top of the home page. Security+ links to its Credly badge. All roles stay in one Experience section.
+- Chosen by the owner: a blend of the earlier dark look (two-tone name, project cards visible without much scrolling) with the readable redesign, carefully executed so it does not look generic or machine-made.
+- Education and certifications appear as cards with the CompTIA mark, at the top of the home page. All roles stay in one Experience section.
 - Avoid heavy animation.
 
 ## Evidence on Hand
 
-The resume PDF in `public/` is the source of truth. Where the site and the resume overlap, the resume wins.
-
 - Velera information security internship, June to August 2026.
-- CompTIA Security+ (May 2026); Purdue and Simplilearn cybersecurity certificate (August 2025).
-- B.S. Informatics, University of Washington, expected March 2027; GPA 3.86.
-- Microsoft-sponsored compliance capstone: assessments of EU regulations went from months to days in tests. The 80% gap-detection accuracy comes from earlier project notes and is not on the resume.
-- Racket stringer for the UW men's tennis team, 2026 (told to us by the owner; not on the resume).
-- Eight project write-ups; real TradeForge and HomeSphere screenshots in `public/screenshots/`; live links for both.
+- CompTIA Security+ (May 2026); Purdue / Simplilearn cybersecurity certificate (August 2025).
+- B.S. Informatics, University of Washington, expected June 2027; GPA 3.86.
+- Microsoft-sponsored compliance capstone: 80% accuracy in automated gap detection.
+- Seven project write-ups; four real TradeForge screenshots in `public/screenshots/`; live links for TradeForge and the HomeSphere risk tool.
 - No screenshots, rule samples, logs or report excerpts exist for the other projects or the internship. Do not fabricate them.
 
 ## Product Principles
@@ -59,7 +56,3 @@ The resume PDF in `public/` is the source of truth. Where the site and the resum
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA: text contrast, keyboard use, labeled controls, reduced motion.
-
-## Writing
-
-First person, plain verbs, sentence case. Name the tool, the number or the thing that happened. Leave out "AI-powered", "leverage", "foster", "actively looking", "passionate", trailing "to improve..." clauses, em dashes and middle dots. Say a thing once.

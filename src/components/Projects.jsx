@@ -1,51 +1,67 @@
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ORDERED_PROJECTS } from '../lib/projectOrder';
-import { projectHref } from '../lib/projectRoute';
-import ProjectArt from './figures/ProjectArt';
-import ProjectMeta from './ProjectMeta';
+import ProjectMark from './ProjectMark';
 
-function ProjectTile({ project }) {
+const TAGS_SHOWN = 3;
+
+function tagLine(tags = []) {
+  const hidden = tags.length - TAGS_SHOWN;
+  return `${tags.slice(0, TAGS_SHOWN).join(', ')}${hidden > 0 ? ` +${hidden}` : ''}`;
+}
+
+function ProjectCard({ project, onOpen }) {
   return (
-    <li className="group relative">
-      <div className="aspect-video overflow-hidden rounded-sm bg-sheet" aria-hidden="true">
-        <ProjectArt project={project} />
+    <li className="relative flex flex-col rounded-2xl border border-line bg-sheet p-4 transition-colors hover:border-accent">
+      <div className="flex items-start gap-3">
+        <ProjectMark project={project} />
+        <div className="min-w-0">
+          <h3 className="text-[1.0625rem] font-bold leading-snug">{project.title}</h3>
+          <p className="text-sm text-muted">
+            {project.period}
+            {project.status === 'In Progress' && <span className="font-medium text-accent"> · In progress</span>}
+          </p>
+        </div>
       </div>
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <h3 className="text-xl font-semibold leading-tight tracking-[-0.01em]">
-          {project.noPage ? project.title : (
-            // The ::after layer makes the whole tile open the case study.
-            <a
-              id={`open-${project.id}`}
-              href={projectHref(project.id)}
-              className="underline-offset-4 decoration-1 after:absolute after:inset-0 group-hover:underline"
-            >
-              {project.title}
-            </a>
-          )}
-        </h3>
+      <p className="mt-3 text-sm font-medium">
+        {project.role}{project.sponsor && ` · Sponsored by ${project.sponsor}`}
+      </p>
+      <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-normal text-muted">{project.summary}</p>
+      <p className="mt-2 text-sm text-muted">{tagLine(project.tags)}</p>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+        {!project.noPage && (
+          // The ::after layer makes the whole card open the case study.
+          <button
+            type="button"
+            id={`project-${project.id}`}
+            className="link text-[0.9375rem] after:absolute after:inset-0 after:rounded-2xl"
+            aria-label={`Read the case study: ${project.title}`}
+            onClick={() => onOpen(project.id)}
+          >
+            Case study <ArrowRight size={17} aria-hidden="true" />
+          </button>
+        )}
         {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Open the live site: ${project.title}`}
-            className="text-link relative z-10 -my-3 shrink-0 py-3 text-base leading-none"
+            className="link relative z-10 text-[0.9375rem]"
+            aria-label={`Visit the live site: ${project.title}`}
           >
-            Live site
+            Live site <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         )}
       </div>
-      <ProjectMeta project={project} className="mt-1 text-base" />
-      <p className="mt-2 max-w-[48ch]">{project.blurb ?? project.summary}</p>
     </li>
   );
 }
 
-export default function Projects() {
+export default function Projects({ onOpen }) {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="page pb-14 pt-6 md:pb-16">
-      <h2 id="projects-heading" className="section-title">Projects</h2>
-      <ul className="mt-7 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
-        {ORDERED_PROJECTS.map((project) => <ProjectTile key={project.id} project={project} />)}
+    <section id="projects" aria-labelledby="projects-heading" className="border-t border-line py-8">
+      <h2 id="projects-heading" className="mb-4 text-2xl font-bold">Projects</h2>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ORDERED_PROJECTS.map((project) => <ProjectCard key={project.id} project={project} onOpen={onOpen} />)}
       </ul>
     </section>
   );

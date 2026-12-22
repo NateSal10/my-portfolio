@@ -2,36 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Neutral black and white. The one colour, taken from the timber behind Nathan in his
-  portrait, marks the single thing that matters inside a project picture.
-  Dark is the default. Every colour on the site is one of these tokens.
-*/
+/* Blend: the earlier midnight-and-cyan look on the flat, readable system. Dark is the default. */
 :root {
-  --paper: #ffffff;
-  --sheet: #f3f3f2;
-  --wash: #e9e9e7;
-  --ink: #171717;
-  --muted: #61615f;
-  --line: #dededb;
-  --control: #82827f;
-  --accent: #a35a0c;
+  --paper: #f8fafc;
+  --sheet: #ffffff;
+  --wash: #eef2f7;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #d6dee8;
+  --control: #64748b;
+  --accent: #155e75;
+  --accent-strong: #0e4558;
   --accent-ink: #ffffff;
-  --danger: #b3261e;
+  --danger: #b91c1c;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --paper: #161616;
-  --sheet: #212120;
-  --wash: #2d2d2c;
-  --ink: #f3f3f1;
-  --muted: #a5a5a1;
-  --line: #363635;
-  --control: #7f7f7b;
-  --accent: #e3a55b;
-  --accent-ink: #1b1206;
-  --danger: #ffb4a9;
+  --paper: #030712;
+  --sheet: #0c1322;
+  --wash: #121b2e;
+  --ink: #f1f5f9;
+  --muted: #a3b1c6;
+  --line: #1f2a3d;
+  --control: #6b7a93;
+  --accent: #67e8f9;
+  --accent-strong: #a5f3fc;
+  --accent-ink: #04141a;
+  --danger: #fca5a5;
   color-scheme: dark;
 }
 
@@ -44,8 +42,9 @@
   }
 
   body {
-    @apply font-sans text-[1.0625rem];
-    line-height: 1.6;
+    @apply font-sans text-base;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4 {
@@ -58,20 +57,20 @@
 
   a {
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
   }
 
   input, textarea {
-    caret-color: var(--ink);
+    caret-color: var(--accent);
   }
 
   ::selection {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -82,45 +81,37 @@
 
 @layer components {
   .page {
-    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[74rem] px-5 sm:px-8;
   }
 
-  .section-title {
-    @apply text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] md:text-[2rem];
-  }
-
-  /* Links inside running text. */
-  .text-link {
-    @apply text-ink underline decoration-control underline-offset-[0.25em] transition-colors hover:decoration-ink;
-  }
-
-  /* Standalone link with a touch-sized hit area. */
+  /* Inline-level link with a touch-sized hit area. */
   .link {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 text-ink underline decoration-control underline-offset-[0.3em] transition-colors hover:decoration-ink;
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-accent underline transition-colors hover:text-accent-strong;
+  }
+
+  .button {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl border px-5 font-medium transition-colors;
   }
 
   .button-primary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-sm bg-ink px-5 font-medium text-paper transition-opacity hover:opacity-85;
+    @apply border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong;
   }
 
-  .tab {
-    @apply inline-flex min-h-[2.75rem] items-center border-b-2 border-transparent text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink;
+  .button-secondary {
+    @apply border-control text-ink hover:bg-wash;
+  }
+
+  /* A selected toggle must not rely on colour alone (forced-colours mode). */
+  .button[aria-pressed='true'] {
+    @apply underline decoration-2 underline-offset-4;
   }
 
   .icon-button {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors hover:bg-sheet;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded text-ink transition-colors hover:bg-wash;
   }
 
   .field {
-    @apply mt-1.5 w-full rounded-sm border border-control bg-paper px-3 py-2.5 text-base text-ink aria-[invalid=true]:border-danger;
-  }
-
-  .code {
-    @apply font-semibold tabular-nums tracking-[-0.01em];
-  }
-
-  .skip-link {
-    @apply fixed left-4 top-3 z-50 -translate-y-20 rounded-sm bg-ink px-4 py-2 text-paper focus:translate-y-0;
+    @apply mt-1.5 w-full rounded border border-control bg-paper px-3 py-2.5 text-base text-ink aria-[invalid=true]:border-danger;
   }
 }
 

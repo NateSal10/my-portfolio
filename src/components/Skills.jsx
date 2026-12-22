@@ -1,17 +1,20 @@
 import { SKILLS_DATA } from '../data/portfolioData';
+import Section from './Section';
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="page py-14 md:py-16">
-      <h2 id="skills-heading" className="section-title">Skills and tools</h2>
-      <dl className="mt-8 grid gap-x-12 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="skills" title="Skills and tools">
+      <dl>
         {SKILLS_DATA.map((group) => (
-          <div key={group.category}>
-            <dt className="font-semibold">{group.category}</dt>
-            <dd className="mt-1">{group.items.join(', ')}</dd>
+          <div
+            key={group.category}
+            className="grid gap-x-8 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_minmax(0,1fr)]"
+          >
+            <dt className="font-bold">{group.category}</dt>
+            <dd className="max-w-[62ch]">{group.items.join(', ')}</dd>
           </div>
         ))}
       </dl>
-    </section>
+    </Section>
   );
 }
