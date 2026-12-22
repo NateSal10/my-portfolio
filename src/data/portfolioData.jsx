@@ -341,20 +341,23 @@ export const EXPERIENCE = [
     period: "June – August 2026",
     type: "Internship",
     bullets: [
-      "Built 15+ new detection rules in Rapid7 InsightIDR (SIEM) to strengthen threat detection coverage for the security operations team.",
-      "Triaged daily security alerts from Fidelis EDR, Rapid7 InsightIDR, and Proofpoint, investigating events across the organization to support timely threat detection and response.",
-      "Researched adversary attack techniques and mapped detections to the MITRE ATT&CK framework to improve security visibility."
+      "Built 15+ production detection rules covering phishing in Proofpoint, unauthorized VPN use in Rapid7 InsightIDR, and data loss prevention (DLP).",
+      "Reduced false positives by tuning 3–5 rules, and tested changes with peers in a sandbox before deployment.",
+      "Investigated 10–30 alerts per week using Rapid7 LEQL and PowerShell, correlating SIEM, Fidelis EDR, and Proofpoint data to identify security incidents.",
+      "Mapped detection rules to MITRE ATT&CK techniques to help analysts assess threat coverage.",
+      "Wrote a playbook for five alert scenarios and shared it with 15 Security Operations Center (SOC) team members."
     ]
   },
   {
-    title: "VP of Technology Officer",
+    title: "VP of Technology",
     company: "ThinkCyber UW",
     location: "Seattle, WA",
     period: "February 2026 – Present",
     type: "Club Officer",
     bullets: [
-      "Lead weekly Security+ exam prep sessions for a cohort of 20 UW students, covering exam domains, practice questions, and study strategy to guide them toward passing CompTIA Security+.",
-      "Oversee the club's technical infrastructure as an executive officer, building and maintaining the website and driving feature improvements to support a growing membership."
+      "Redesigned and led CompTIA Security+ prep for 50+ students over four quarters. All cohort members who took the certification exam passed.",
+      "Created lecture materials and led hands-on labs on SQL injection and cross-site scripting (XSS).",
+      "Manage two technology officers for a UW cybersecurity club with 100+ members, and maintain the club website."
     ]
   },
   {
@@ -366,6 +369,15 @@ export const EXPERIENCE = [
     bullets: [
       "Manage club communications and social media presence, keeping 100+ members informed on upcoming events, tournaments, and fundraisers.",
       "Coordinate and run league tournaments, fostering an inclusive and competitive environment for players of all skill levels."
+    ]
+  },
+  {
+    title: "Racket Stringer",
+    company: "UW Men's Tennis",
+    location: "Seattle, WA",
+    period: "2026 – Present",
+    bullets: [
+      "String rackets for the University of Washington men's tennis team."
     ]
   },
   {

@@ -9,7 +9,7 @@ function Role({ job }) {
         <p className="text-sm tabular-nums text-muted">{job.period}</p>
       </div>
       <p className="mt-1 text-muted">
-        <span className="font-medium text-ink">{job.company}</span> · {job.location} · {job.type}
+        <span className="font-medium text-ink">{job.company}</span> · {[job.location, job.type].filter(Boolean).join(' · ')}
       </p>
       <ul className="mt-3 max-w-[62ch] list-disc space-y-2 pl-5">
         {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
