@@ -8,7 +8,7 @@ export default function About() {
           <h2 id="about-heading" className="section-title">Off the clock</h2>
           <div className="mt-6 space-y-4">
             <p>
-              I worked at Mill Creek Tennis Club and Avanti Sports from 2019 to 2025, and strung more than 1,500 rackets along the way.
+              I worked at Mill Creek Tennis Club and Avanti Sports from 2019 to 2026, and strung more than 1,500 rackets along the way.
               This year I’m the racket stringer for the UW men’s tennis team.
             </p>
             <p>
