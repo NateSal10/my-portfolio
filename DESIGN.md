@@ -1,70 +1,63 @@
 ---
 name: Nathan Salman portfolio
-description: Hard-court green, chalk and timber amber, set in a Clarendon slab. Every project shows its own data.
+description: Neutral black and white, one typeface, one accent used only inside project pictures.
 colors:
-  paper-dark: "#17382c"
-  sheet-dark: "#20483a"
-  wash-dark: "#122e24"
-  ink-dark: "#f4f3ea"
-  muted-dark: "#bccdc0"
-  line-dark: "#356050"
-  control-dark: "#83a392"
-  accent-dark: "#f4b664"
-  accent-strong-dark: "#ffd193"
-  accent-ink-dark: "#1d1404"
-  danger-dark: "#ffb9ab"
-  paper: "#f3f6f1"
-  sheet: "#e2eadf"
-  wash: "#d6e1d4"
-  ink: "#10261c"
-  muted: "#43594d"
-  line: "#bccbbd"
-  control: "#5e7567"
-  accent: "#864609"
-  accent-strong: "#63330a"
+  paper-dark: "#161616"
+  sheet-dark: "#212120"
+  wash-dark: "#2d2d2c"
+  ink-dark: "#f3f3f1"
+  muted-dark: "#a5a5a1"
+  line-dark: "#363635"
+  control-dark: "#7f7f7b"
+  accent-dark: "#e3a55b"
+  accent-ink-dark: "#1b1206"
+  danger-dark: "#ffb4a9"
+  paper: "#ffffff"
+  sheet: "#f3f3f2"
+  wash: "#e9e9e7"
+  ink: "#171717"
+  muted: "#61615f"
+  line: "#dededb"
+  control: "#82827f"
+  accent: "#a35a0c"
   accent-ink: "#ffffff"
-  danger: "#a32017"
+  danger: "#b3261e"
 typography:
   display:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "clamp(3.25rem, 10.4vw, 8.25rem)"
-    fontWeight: 900
-    lineHeight: 0.92
-    letterSpacing: "-0.03em"
+    fontFamily: "Libre Franklin, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 8vw, 6rem)"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.04em"
   section:
-    fontFamily: "Besley, Rockwell, Georgia, serif"
-    fontSize: "2.75rem"
-    fontWeight: 800
+    fontFamily: "Libre Franklin, system-ui, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 600
   body:
     fontFamily: "Libre Franklin, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
-  identifier:
-    fontFamily: "Courier Prime, Courier New, monospace"
-    fontWeight: 700
 rounded:
   DEFAULT: "2px"
 ---
 
 # Design System: Nathan Salman portfolio
 
-## Where the look comes from
+## The look
 
-- **Green and chalk:** a hard tennis court. Nathan strung 1,500+ rackets, worked seven years at a tennis club, and plays USTA league.
-- **Amber:** the timber staircase behind him in his portrait.
-- **Besley:** a Clarendon slab, the lettering of club boards and old sports signs.
+Sleek, clean and simple, in the owner's words (December 2026, after turning down a green version). The page itself is black, white and grey. Colour comes from the portrait, the project captures, and one amber taken from the timber in the portrait.
 
-Dark (court green) is the default. Light is available. Values live in `src/index.css`.
+Dark is the default. Light is available. Values live in `src/index.css`.
 
 ## Rules
 
 - **Tokens only.** No literal colours in components.
-- **Amber is scarce.** Surname, primary button, link underlines, and the one thing that matters in each picture (the gap, the worst score, the fifth failed logon).
+- **Amber means "look here".** It marks the one thing that matters inside a project picture (the gap, the worst score, the fifth failed logon). Never on buttons, links, headings or backgrounds.
 - **Each project shows its own evidence.** Pictures in `src/components/figures/` are drawn from that project's data or are captures of the real tool. No icons standing in for projects.
-- **One toy.** The string bed in the About section is the only playful piece. It moves only when touched, stays still under reduced motion, and is silent until sound is switched on.
-- **Flat.** Sections are separated by a change of ground, not by hairlines. No shadows, glows, gradients or rounded cards.
-- **Mono is for identifiers.** Event IDs and ATT&CK technique IDs, nothing else.
+- **One playful piece.** The string bed in the About section. It moves only when touched and stays still under reduced motion.
+- **Flat.** One ground colour, sections separated by space. No bands, hairline dividers, shadows, glows, gradients or rounded cards.
+- **One typeface.** Libre Franklin at 400, 500 and 600. No monospace.
 - **Case studies differ.** Headings belong to the project (`problemTitle`, `solutionTitle`, `detailTitle`), and any part can be left out.
 - Running text stays under 80 characters a line (about 52 to 54ch in Libre Franklin).
 
@@ -72,7 +65,7 @@ Dark (court green) is the default. Light is available. Values live in `src/index
 
 These were removed on purpose in December 2026 because they read as machine-made:
 
-- Cyan or neon on near-black; purple or blue gradients.
+- Cyan or neon on near-black; purple or blue gradients; court green.
 - An icon in a rounded square beside a title; grids of identical bordered cards.
 - Descriptions cut off with an ellipsis, "+2" tag counts, "Case study" with an arrow on every card.
 - Skill pills, stat rows, eyebrow labels, status dots.

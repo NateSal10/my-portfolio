@@ -133,7 +133,7 @@ export const PROJECTS = [
       { src: '/screenshots/homesphere-raci.png', title: 'RACI matrix', caption: 'The five top risks mapped to 11 roles.' },
     ],
     problemTitle: 'The company',
-    problem: 'HomeSphere Robotics is fictional, but the problem isn’t: when a robot fails in someone’s living room, it can be a safety, privacy, and legal issue on the same day. Engineers and executives need to look at the same picture of that.',
+    problem: 'HomeSphere Robotics is a fictional company whose robots work inside people’s homes. When one fails, it can be a safety, privacy, and legal issue on the same day, and engineers and executives need to see that in one place.',
     solutionTitle: 'The tool',
     solution: 'You score a risk on likelihood and on four weighted kinds of impact, and it lands on a 5×5 grid. Change the weights and the grid moves. The dashed line is the company’s risk appetite, and the RACI matrix says who answers for the top five.',
     detailTitle: 'How it works',
@@ -193,7 +193,7 @@ export const PROJECTS = [
       type: 'access',
       rows: [
         { who: 'Students', can: 'Save and resume exams, schedule classes, track progress' },
-        { who: 'Officers', can: 'Admin actions, enforced by role in the API' },
+        { who: 'Admins', can: 'Admin actions, enforced by role in the API' },
       ],
     },
     solutionTitle: 'What I worked on',
@@ -276,7 +276,7 @@ export const EXPERIENCE = [
       'Tuned 3 to 5 rules to cut false positives, and tested the changes with peers in a sandbox before they went live.',
       'Investigated 10 to 30 alerts a week with Rapid7 LEQL and PowerShell, pulling together SIEM, Fidelis EDR, and Proofpoint data.',
       'Mapped our rules to MITRE ATT&CK so analysts could see what was covered.',
-      'Wrote a playbook for five alert scenarios and shared it with the 15-person SOC.',
+      'Wrote a playbook for five alert scenarios and shared it with the SOC (15 people).',
     ],
   },
   {
@@ -286,7 +286,7 @@ export const EXPERIENCE = [
     period: 'Feb 2026 to now',
     bullets: [
       'Redesigned and lead Security+ prep: 50+ students over four quarters. Everyone in the cohort who sat the exam passed.',
-      'Write the lectures and run hands-on labs on SQL injection and cross-site scripting.',
+      'Write the lectures and run hands-on labs on SQL injection and XSS.',
       'Manage two technology officers in a club of 100+ members.',
     ],
   },

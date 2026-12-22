@@ -11,7 +11,7 @@ A personal portfolio (React 19, Vite, Tailwind CSS 3) for cybersecurity hiring t
 - **Colour and type tokens:** CSS variables in `src/index.css`, mapped in `tailwind.config.js`.
 
 ## Design direction
-Court green, chalk and timber amber, set in Besley with Libre Franklin. Follow `DESIGN.md`, including its list of what to keep out, and the writing rules in `PRODUCT.md`. `framer-motion` is still listed in `package.json` but is not used.
+Sleek, clean and simple: black, white and grey in Libre Franklin, with one amber used only inside project pictures. Follow `DESIGN.md`, including its list of what to keep out, and the writing rules in `PRODUCT.md`. `framer-motion` is still listed in `package.json` but is not used.
 
 ## Checks
 `npm run lint` and `npm run build`. There is no test framework.

@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /*
-  A 16 by 19 string bed you can pluck. Dragging across it (or moving the mouse over it)
-  sets off the strings you cross. Tension changes how fast and how long they ring, and the
-  pitch if sound is on. Nothing moves until the visitor touches it.
+  A 16 by 19 string bed you can pluck. Moving across it sets off the strings you cross.
+  Nothing moves until the visitor touches it, and it stays still under reduced motion.
 */
 const MAINS = 16;
 const CROSSES = 19;
-const TENSION = { min: 40, max: 65, start: 55 };
 const REST = 0.12; // px of movement below which a string counts as still
 
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -61,7 +59,7 @@ function draw(context, scene, colors) {
     context.lineWidth = 3.75;
     trace(context, string, from, to);
     context.strokeStyle = Math.abs(string.swing) > REST ? colors.lit : colors.string;
-    context.lineWidth = 1.9;
+    context.lineWidth = 1.4;
     trace(context, string, from, to);
   };
   mains.forEach((string) => stroke(string, string.from, string.to));
@@ -76,20 +74,12 @@ function draw(context, scene, colors) {
   context.beginPath();
   context.ellipse(head.cx, head.cy, head.rx, head.ry, 0, 0, Math.PI * 2);
   context.strokeStyle = colors.frame;
-  context.lineWidth = 11;
+  context.lineWidth = 6;
   context.stroke();
 }
 
 export default function StringBed() {
   const canvas = useRef(null);
-  const engine = useRef(null);
-  const [tension, setTension] = useState(TENSION.start);
-  const [sound, setSound] = useState(false);
-  const settings = useRef({ tension, sound });
-
-  useEffect(() => {
-    settings.current = { tension, sound };
-  }, [tension, sound]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -99,8 +89,6 @@ export default function StringBed() {
     let colors;
     let frame = 0;
     let last = 0;
-    let audio;
-    let lastNote = 0;
     let pointer = null;
 
     const paint = () => draw(context, scene, colors);
@@ -112,7 +100,7 @@ export default function StringBed() {
       element.width = width * ratio;
       element.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      colors = { ground: cssVar('--wash'), string: cssVar('--ink'), lit: cssVar('--accent'), frame: cssVar('--accent') };
+      colors = { ground: cssVar('--paper'), string: cssVar('--control'), lit: cssVar('--ink'), frame: cssVar('--ink') };
       scene = layout(width, height);
       paint();
     };
@@ -120,12 +108,11 @@ export default function StringBed() {
     const tick = (now) => {
       const seconds = Math.min(0.04, (now - last) / 1000);
       last = now;
-      const pull = settings.current.tension / TENSION.start;
       let moving = false;
       scene.strings.forEach((string) => {
         if (!string.swing) return;
-        string.phase += seconds * 62 * Math.sqrt(pull);
-        string.swing *= Math.exp(-seconds * 3.4 * pull);
+        string.phase += seconds * 62;
+        string.swing *= Math.exp(-seconds * 3.4);
         if (string.swing < REST) string.swing = 0;
         else moving = true;
       });
@@ -133,29 +120,9 @@ export default function StringBed() {
       frame = moving ? requestAnimationFrame(tick) : 0;
     };
 
-    const note = (string) => {
-      const now = performance.now();
-      if (!settings.current.sound || now - lastNote < 45) return;
-      lastNote = now;
-      audio ??= new AudioContext();
-      audio.resume();
-      const share = (string.to - string.from) / (string.vertical ? scene.head.ry * 2 : scene.head.rx * 2);
-      const tone = audio.createOscillator();
-      const volume = audio.createGain();
-      tone.type = 'triangle';
-      tone.frequency.value = (430 * Math.sqrt(settings.current.tension / TENSION.start)) / Math.max(0.45, share);
-      volume.gain.setValueAtTime(0.09, audio.currentTime);
-      volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.28);
-      tone.connect(volume).connect(audio.destination);
-      tone.start();
-      tone.stop(audio.currentTime + 0.3);
-    };
-
     const pluck = (string, along, strength) => {
-      note(string);
       if (still.matches) return;
-      const slack = TENSION.start / settings.current.tension;
-      string.swing = Math.min(9, Math.max(string.swing, 2.5 + strength * 0.35) * slack);
+      string.swing = Math.min(9, Math.max(string.swing, 2.5 + strength * 0.35));
       string.phase = 0;
       string.pluck = along;
       if (!frame) {
@@ -178,10 +145,6 @@ export default function StringBed() {
     };
     const leave = () => { pointer = null; };
 
-    engine.current = {
-      strum: () => pluck(scene.strings[Math.floor(MAINS / 2)], scene.head.cy, 14),
-    };
-
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(element);
@@ -197,36 +160,15 @@ export default function StringBed() {
       element.removeEventListener('pointermove', move);
       element.removeEventListener('pointerleave', leave);
       element.removeEventListener('pointerup', leave);
-      audio?.close();
     };
   }, []);
 
   return (
-    <div className="mx-auto w-full max-w-[21rem]">
-      <canvas ref={canvas} role="img" aria-label="A strung tennis racket head" className="block aspect-[4/5] w-full touch-pan-y" />
-      <p className="mt-4 text-center">Drag across the strings.</p>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-        <label className="flex min-h-[2.75rem] grow items-center gap-3">
-          <span className="w-[8.25rem] shrink-0">Tension: <span className="font-semibold tabular-nums">{tension} lb</span></span>
-          <input
-            type="range"
-            min={TENSION.min}
-            max={TENSION.max}
-            value={tension}
-            onChange={(event) => {
-              const value = Number(event.target.value);
-              settings.current = { ...settings.current, tension: value };
-              setTension(value);
-              engine.current?.strum();
-            }}
-            className="min-w-0 grow accent-[var(--accent)]"
-          />
-        </label>
-        <label className="flex min-h-[2.75rem] items-center gap-2">
-          <input type="checkbox" checked={sound} onChange={(event) => setSound(event.target.checked)} className="h-5 w-5 accent-[var(--accent)]" />
-          Sound
-        </label>
-      </div>
-    </div>
+    <canvas
+      ref={canvas}
+      role="img"
+      aria-label="A strung tennis racket head"
+      className="mx-auto block aspect-[4/5] w-full max-w-[18rem] touch-pan-y"
+    />
   );
 }

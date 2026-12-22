@@ -9,7 +9,7 @@ function BarsFigure({ rows, max }) {
         <li key={row.label} className="leading-snug">
           <span className="flex items-baseline justify-between gap-3">
             <span>{row.label} <span className="text-muted">({row.note.toLowerCase()})</span></span>
-            <span className="font-display text-xl font-bold tabular-nums">{row.value}</span>
+            <span className="text-lg font-semibold tabular-nums">{row.value}</span>
           </span>
           <span aria-hidden="true" className={`mt-1.5 block h-3 ${index === 0 ? 'bg-accent' : 'bg-control'}`} style={{ width: `${(row.value / max) * 100}%` }} />
         </li>
@@ -28,7 +28,7 @@ function ThresholdFigure({ eventId, count, windowLabel, resultLabel }) {
         ))}
       </p>
       <p className="mt-3">{windowLabel}</p>
-      <p className="mt-1 font-display text-3xl font-bold text-accent">{resultLabel}</p>
+      <p className="mt-1 text-3xl font-semibold tracking-[-0.02em]">{resultLabel}</p>
     </div>
   );
 }
@@ -39,7 +39,7 @@ function TechniquesFigure({ rows }) {
     <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
       {rows.map((row) => (
         <div key={row.code}>
-          <dt className="code text-3xl leading-none text-accent">{row.code}</dt>
+          <dt className="code text-3xl leading-none">{row.code}</dt>
           <dd className="mt-2 font-semibold">{row.observed}</dd>
           <dd className="text-base leading-snug">{row.technique}</dd>
         </div>
@@ -50,7 +50,7 @@ function TechniquesFigure({ rows }) {
 
 function ListFigure({ items }) {
   return (
-    <ul className="space-y-1.5 font-display text-xl font-semibold leading-snug">
+    <ul className="space-y-1.5 text-lg font-medium leading-snug">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   );

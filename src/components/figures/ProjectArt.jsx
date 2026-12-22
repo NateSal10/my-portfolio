@@ -13,7 +13,7 @@ function Techniques({ rows }) {
     <div className="flex h-full flex-col justify-center gap-3 px-6">
       {rows.map((row) => (
         <p key={row.code} className="leading-none">
-          <span className="code block text-[1.625rem] text-accent">{row.code}</span>
+          <span className="code block text-xl">{row.code}</span>
           <span className="mt-1 block text-base">{row.observed}</span>
         </p>
       ))}
@@ -39,7 +39,7 @@ function Scores({ rows, max }) {
 
 function Controls({ items }) {
   return (
-    <div className="flex h-full flex-col justify-center gap-1.5 px-6 font-display text-lg font-semibold leading-snug">
+    <div className="flex h-full flex-col justify-center gap-1.5 px-6 text-[1.0625rem] font-medium leading-snug">
       {items.map((item) => <p key={item}>{item}</p>)}
     </div>
   );
@@ -53,7 +53,7 @@ function Threshold({ eventId, count, resultLabel }) {
           <span key={index} className={`code text-[clamp(1.125rem,1.7vw,1.375rem)] ${index === count - 1 ? 'text-accent' : 'text-muted'}`}>{eventId}</span>
         ))}
       </div>
-      <p className="mt-4 font-display text-2xl font-bold text-accent">{resultLabel}</p>
+      <p className="mt-3 text-2xl font-semibold tracking-[-0.01em]">{resultLabel}</p>
     </div>
   );
 }

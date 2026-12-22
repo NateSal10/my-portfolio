@@ -50,7 +50,7 @@ export default function ScreenshotGallery({ screenshots }) {
 
   return (
     <section className="mt-12 md:mt-14">
-      <h2 className="text-[1.75rem] font-bold leading-tight">{screenshots.length > 1 ? 'More screens' : screenshot.title}</h2>
+      <h2 className="text-2xl font-semibold leading-tight tracking-[-0.015em]">{screenshots.length > 1 ? 'More screens' : screenshot.title}</h2>
       <div role="group" aria-label="Choose a screenshot" className={screenshots.length > 1 ? 'mt-2 flex flex-wrap gap-x-7' : 'hidden'}>
         {screenshots.map((item, index) => (
           <button

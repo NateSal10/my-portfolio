@@ -15,7 +15,7 @@ function Field({ field, value, error, onChange }) {
   const Control = field.multiline ? 'textarea' : 'input';
   return (
     <div className={field.multiline ? 'sm:col-span-2' : undefined}>
-      <label htmlFor={id} className="font-semibold">{field.label}</label>
+      <label htmlFor={id} className="font-medium">{field.label}</label>
       <Control
         id={id}
         name={field.name}

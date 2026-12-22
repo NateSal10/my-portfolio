@@ -4,7 +4,7 @@ import ContactForm from './ContactForm';
 export default function Contact() {
   const external = { target: '_blank', rel: 'noreferrer' };
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="page grid gap-x-16 gap-y-10 py-16 md:grid-cols-2 md:py-20">
+    <section id="contact" aria-labelledby="contact-heading" className="page grid gap-x-16 gap-y-10 py-14 md:grid-cols-2 md:py-16">
       <div>
         <h2 id="contact-heading" className="section-title">Get in touch</h2>
         <p className="mt-6 max-w-[34ch]">Email is best. If you’d rather, use the form and I’ll reply to the address you leave.</p>

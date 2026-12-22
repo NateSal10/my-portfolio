@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import ProjectFigure from './figures/ProjectFigure';
+import ProjectMeta from './ProjectMeta';
 import ScreenshotGallery from './case-study/ScreenshotGallery';
 import ThemeToggle from './ThemeToggle';
 import Watchlist from './Watchlist';
@@ -10,7 +11,7 @@ const prose = 'max-w-[52ch]';
 function Part({ title, children }) {
   return (
     <section className="mt-12 md:mt-14">
-      <h2 className="text-[1.75rem] font-bold leading-tight">{title}</h2>
+      <h2 className="text-2xl font-semibold leading-tight tracking-[-0.015em]">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -29,7 +30,7 @@ function Details({ rows }) {
     <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
       {rows.map((row) => (
         <div key={row.label} className="sm:contents">
-          <dt className="font-semibold">{row.label}</dt>
+          <dt className="font-medium">{row.label}</dt>
           <dd className={prose}>{row.value}</dd>
         </div>
       ))}
@@ -60,10 +61,10 @@ export default function ProjectCaseStudy({ project, onBack, onNext, nextProject,
         </nav>
       </header>
       <main className="page pb-16 pt-6 md:pt-10">
-        <h1 ref={heading} tabIndex={-1} className="max-w-[16ch] text-[2.5rem] font-black leading-none tracking-[-0.025em] outline-none md:text-[4rem]">
+        <h1 ref={heading} tabIndex={-1} className="max-w-[16ch] text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.035em] outline-none md:text-[3.5rem]">
           {project.title}
         </h1>
-        <p className="mt-4 text-muted">{project.kind}, {project.period}</p>
+        <ProjectMeta project={project} className="mt-4" />
         <p className="mt-4 max-w-[46ch] text-xl leading-normal md:text-[1.375rem]">{project.summary}</p>
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link mt-2">Try it live</a>
@@ -83,7 +84,7 @@ export default function ProjectCaseStudy({ project, onBack, onNext, nextProject,
         <footer className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-line pt-6">
           <p>
             <span className="text-muted">Next: </span>
-            <button type="button" className="link font-display text-xl" onClick={onNext}>{nextProject.title}</button>
+            <button type="button" className="link text-xl" onClick={onNext}>{nextProject.title}</button>
           </p>
           <button type="button" className="link" onClick={onBack}>All projects</button>
         </footer>

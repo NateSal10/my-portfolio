@@ -5,7 +5,7 @@ import { PROFILE } from '../data/profile';
 import ThemeToggle from './ThemeToggle';
 
 const toAnchor = (item) => `#${item.toLowerCase()}`;
-const navLink = 'inline-flex min-h-[2.75rem] items-center px-3 text-base text-ink underline-offset-4 decoration-accent decoration-2 hover:underline';
+const navLink = 'inline-flex min-h-[2.75rem] items-center px-3 text-base text-ink underline-offset-4 hover:underline';
 
 export default function SiteHeader({ isDark, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,7 +27,7 @@ export default function SiteHeader({ isDark, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-40 bg-paper">
       <div className="page flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="inline-flex min-h-[2.75rem] items-center font-display text-lg font-extrabold text-ink">
+        <a href="#top" className="inline-flex min-h-[2.75rem] items-center font-semibold text-ink">
           {PROFILE.name}
         </a>
         <div className="flex items-center gap-1">

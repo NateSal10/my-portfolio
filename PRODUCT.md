@@ -33,7 +33,7 @@ Reviewers arrive from a resume, application, LinkedIn or GitHub, on desktop or p
 ## Brand Commitments
 
 - Name: Nathan Salman. Existing portrait (`public/nathan.webp`). First-person voice.
-- Chosen by the owner: dark by default, two-tone name, projects visible without much scrolling, and nothing that looks generic or machine-made. In December 2026 the owner asked for a more personal, unique design with every common AI-design tell removed; the palette, type and project pictures changed then (see `DESIGN.md`).
+- Chosen by the owner: dark by default, two-tone name, projects visible without much scrolling, and nothing that looks generic or machine-made. In December 2026 the owner asked for a more personal, unique design with every common AI-design tell removed; then turned down a green palette and asked for sleek, clean and simple. `DESIGN.md` is the answer to that and awaits sign-off. The previous look (midnight and cyan, bordered cards) is on `main` at `5b2e227`.
 - Education and certifications sit at the top of the home page. Security+ links to its Credly badge. All roles stay in one Experience section.
 - Avoid heavy animation.
 

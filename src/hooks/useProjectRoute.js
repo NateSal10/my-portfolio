@@ -15,13 +15,14 @@ export default function useProjectRoute() {
       const closedId = id ? null : lastId.current;
       lastId.current = id;
       setOpenId(id);
-      if (!closedId || window.location.hash) return;
-      // Back on the home page: return the reader to the project they left.
-      requestAnimationFrame(() => {
+      if (!closedId) return;
+      // Back on the home page: return the reader to the project they left. Two frames, so
+      // this wins over the browser's own jump when the home address was #projects.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
         const link = document.getElementById(`open-${closedId}`);
         link?.scrollIntoView({ block: 'center', behavior: 'instant' });
         link?.focus({ preventScroll: true });
-      });
+      }));
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);

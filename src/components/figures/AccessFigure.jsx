@@ -4,7 +4,7 @@ export default function AccessFigure({ rows }) {
     <dl className="space-y-4">
       {rows.map((row) => (
         <div key={row.who}>
-          <dt className="font-display text-xl font-bold leading-tight text-accent">{row.who}</dt>
+          <dt className="text-lg font-semibold leading-tight">{row.who}</dt>
           <dd className="mt-0.5 leading-snug">{row.can}</dd>
         </div>
       ))}

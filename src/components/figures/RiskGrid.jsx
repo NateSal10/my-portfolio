@@ -21,7 +21,7 @@ export default function RiskGrid({ className = '' }) {
           <g key={`${x}-${y}`}>
             <rect x={x * W + 1.5} y={y * H + 1.5} width={W - 3} height={H - 3} fill={outside && count ? 'var(--accent)' : 'var(--wash)'} />
             {count > 0 && (
-              <text x={(x + 0.5) * W} y={(y + 0.5) * H + 6.5} textAnchor="middle" fontSize="19" fontWeight="700" fontFamily="Besley, serif" fill={outside ? 'var(--accent-ink)' : 'var(--ink)'}>
+              <text x={(x + 0.5) * W} y={(y + 0.5) * H + 6.5} textAnchor="middle" fontSize="19" fontWeight="700" fill={outside ? 'var(--accent-ink)' : 'var(--ink)'}>
                 {count}
               </text>
             )}

@@ -6,7 +6,7 @@ function Credentials() {
     <dl className="grid gap-x-10 gap-y-5 text-base leading-snug md:grid-cols-2 lg:grid-cols-1">
       <div>
         <dt className="text-muted">Studying</dt>
-        <dd className="mt-1 font-semibold">{EDUCATION.degree}</dd>
+        <dd className="mt-1 font-medium">{EDUCATION.degree}</dd>
         <dd className="mt-0.5">{EDUCATION.school}, {EDUCATION.expected}</dd>
         <dd className="mt-0.5">{EDUCATION.gpa} GPA</dd>
       </div>
@@ -14,7 +14,7 @@ function Credentials() {
         <dt className="text-muted">Certified</dt>
         {CERTIFICATIONS.map((certification) => (
           <dd key={certification.name} className="mt-1 [&+dd]:mt-3">
-            <span className="block font-semibold">{certification.name}</span>
+            <span className="block font-medium">{certification.name}</span>
             <span className="mt-0.5 block">
               {certification.detail}
               {certification.verifyUrl && (
@@ -36,12 +36,12 @@ export default function Intro() {
   const [firstName, ...rest] = name.split(' ');
   const external = { target: '_blank', rel: 'noreferrer' };
   return (
-    <section aria-labelledby="intro-heading" className="page pb-14 pt-6 md:pb-16 md:pt-9">
+    <section aria-labelledby="intro-heading" className="page pb-8 pt-6 md:pt-10">
       <h1
         id="intro-heading"
-        className="text-[clamp(3.25rem,10.4vw,8.25rem)] font-black leading-[0.92] tracking-[-0.03em]"
+        className="text-[clamp(2.75rem,8vw,6rem)] font-semibold leading-[1] tracking-[-0.04em]"
       >
-        {firstName} <span className="text-accent">{rest.join(' ')}</span>
+        {firstName} <span className="text-muted">{rest.join(' ')}</span>
       </h1>
       <div className="mt-7 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-5 gap-y-9 md:mt-9 md:gap-x-12 md:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[minmax(0,1fr)_14rem_15.5rem]">
         <div className="col-span-2 max-w-[37rem] md:col-span-1">
@@ -54,7 +54,7 @@ export default function Intro() {
           </p>
           <p className="mt-4">{availability}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-7">
-            <a href={`mailto:${email}`} className="button-primary px-4 sm:px-6">Email me</a>
+            <a href={`mailto:${email}`} className="button-primary px-4 sm:px-5">Email me</a>
             <a href={resumeUrl} {...external} className="link">Resume</a>
             <a href={linkedin.href} {...external} className="link">LinkedIn</a>
             <a href={github.href} {...external} className="link">GitHub</a>
