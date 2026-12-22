@@ -18,8 +18,9 @@ export default {
         danger: token('danger'),
       },
       fontFamily: {
-        sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Libre Franklin"', 'system-ui', 'sans-serif'],
+        display: ['Besley', 'Rockwell', 'Georgia', 'serif'],
+        mono: ['"Courier Prime"', '"Courier New"', 'monospace'],
       },
     },
   },

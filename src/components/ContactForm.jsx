@@ -15,7 +15,7 @@ function Field({ field, value, error, onChange }) {
   const Control = field.multiline ? 'textarea' : 'input';
   return (
     <div className={field.multiline ? 'sm:col-span-2' : undefined}>
-      <label htmlFor={id} className="font-medium">{field.label}</label>
+      <label htmlFor={id} className="font-semibold">{field.label}</label>
       <Control
         id={id}
         name={field.name}
@@ -86,8 +86,8 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <p ref={sentMessage} tabIndex={-1} role="status" className="rounded border border-line bg-wash p-5">
-        Message sent. Thanks for reaching out — I’ll get back to you soon.
+      <p ref={sentMessage} tabIndex={-1} role="status" className="self-start bg-sheet p-5">
+        Message sent. I’ll reply to {form.email}.
       </p>
     );
   }
@@ -105,7 +105,7 @@ export default function ContactForm() {
           </p>
         )}
         {/* aria-disabled keeps focus on the button; the handler ignores repeat submits. */}
-        <button type="submit" className="button button-primary aria-disabled:cursor-wait" aria-disabled={status === 'sending'}>
+        <button type="submit" className="button-primary aria-disabled:cursor-wait" aria-disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Send message'}
         </button>
       </div>

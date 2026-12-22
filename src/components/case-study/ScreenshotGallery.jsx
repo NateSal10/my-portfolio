@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Expand, X } from 'lucide-react';
-import CaseSection from './CaseSection';
+import { X } from 'lucide-react';
 
 function ImageViewer({ screenshot, onClose }) {
   const dialog = useRef(null);
@@ -22,10 +21,10 @@ function ImageViewer({ screenshot, onClose }) {
       aria-label="Enlarged project screenshot"
       onCancel={onClose}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
-      className="max-h-[calc(100dvh-1rem)] w-[min(94rem,calc(100vw-1rem))] overscroll-contain rounded border border-control bg-paper p-0 text-ink backdrop:bg-black/80"
+      className="max-h-[calc(100dvh-1rem)] w-[min(94rem,calc(100vw-1rem))] overscroll-contain bg-paper p-0 text-ink backdrop:bg-black/80"
     >
       <div className="sticky top-0 flex items-center justify-between gap-4 bg-paper px-4 py-2">
-        <p className="text-sm">{screenshot.caption}</p>
+        <p>{screenshot.title}. {screenshot.caption}</p>
         <button type="button" autoFocus className="icon-button shrink-0" onClick={onClose} aria-label="Close enlarged screenshot">
           <X size={22} aria-hidden="true" />
         </button>
@@ -50,17 +49,18 @@ export default function ScreenshotGallery({ screenshots }) {
   };
 
   return (
-    <CaseSection id="screens" title="Screens">
-      <div role="group" aria-label="Choose a screenshot" className={screenshots.length > 1 ? 'flex flex-wrap gap-2' : 'hidden'}>
+    <section className="mt-12 md:mt-14">
+      <h2 className="text-[1.75rem] font-bold leading-tight">{screenshots.length > 1 ? 'More screens' : screenshot.title}</h2>
+      <div role="group" aria-label="Choose a screenshot" className={screenshots.length > 1 ? 'mt-2 flex flex-wrap gap-x-7' : 'hidden'}>
         {screenshots.map((item, index) => (
           <button
             key={item.src}
             type="button"
             aria-pressed={active === index}
             onClick={() => setActive(index)}
-            className="button button-secondary aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink"
+            className="tab"
           >
-            {item.caption.split('—')[0].trim()}
+            {item.title}
           </button>
         ))}
       </div>
@@ -69,17 +69,14 @@ export default function ScreenshotGallery({ screenshots }) {
           ref={opener}
           type="button"
           onClick={() => setEnlarged(true)}
-          aria-label={`Enlarge ${screenshot.caption}`}
-          className="block w-full rounded border border-line bg-wash p-1.5"
+          aria-label={`Enlarge: ${screenshot.title}`}
+          className="group block w-full max-w-[60rem] text-left"
         >
-          <img src={screenshot.src} alt={screenshot.caption} loading="lazy" className="h-auto w-full rounded" />
-          <span className="flex items-center justify-end gap-2 px-2 py-2 text-sm text-muted">
-            <Expand size={16} aria-hidden="true" /> Enlarge
-          </span>
+          <img src={screenshot.src} alt={screenshot.caption} loading="lazy" className="h-auto w-full" />
         </button>
-        <figcaption aria-live="polite" className="mt-2 text-sm text-muted">{screenshot.caption}</figcaption>
+        <figcaption aria-live="polite" className="mt-2 text-base text-muted">{screenshot.caption} Click the picture to enlarge it.</figcaption>
       </figure>
       {enlarged && <ImageViewer screenshot={screenshot} onClose={closeViewer} />}
-    </CaseSection>
+    </section>
   );
 }

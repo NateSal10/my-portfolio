@@ -1,33 +1,17 @@
-import { ArrowDown } from 'lucide-react';
-
-function FlowFigure({ steps }) {
-  return (
-    <ol>
-      {steps.map((step, index) => (
-        <li key={step} className="flex flex-col items-center">
-          <span className="w-full rounded border border-control bg-paper px-3 py-2 text-center text-[0.9375rem] leading-snug">
-            {step}
-          </span>
-          {index < steps.length - 1 && <ArrowDown size={16} aria-hidden="true" className="my-1 text-muted" />}
-        </li>
-      ))}
-    </ol>
-  );
-}
+import AccessFigure from './AccessFigure';
+import GapTree from './GapTree';
 
 /** Horizontal bars on one shared scale; every value is printed beside its label. */
 function BarsFigure({ rows, max }) {
   return (
-    <ul className="space-y-3">
-      {rows.map((row) => (
-        <li key={row.label} className="text-[0.9375rem] leading-snug">
+    <ul className="space-y-5">
+      {rows.map((row, index) => (
+        <li key={row.label} className="leading-snug">
           <span className="flex items-baseline justify-between gap-3">
-            <span>{row.label}{row.note && <span className="text-muted"> ({row.note})</span>}</span>
-            <span className="font-bold">{row.value}</span>
+            <span>{row.label} <span className="text-muted">({row.note.toLowerCase()})</span></span>
+            <span className="font-display text-xl font-bold tabular-nums">{row.value}</span>
           </span>
-          <span aria-hidden="true" className="mt-1.5 block h-2.5 border-l border-control">
-            <span className="block h-full rounded-r bg-accent" style={{ width: `${(row.value / max) * 100}%` }} />
-          </span>
+          <span aria-hidden="true" className={`mt-1.5 block h-3 ${index === 0 ? 'bg-accent' : 'bg-control'}`} style={{ width: `${(row.value / max) * 100}%` }} />
         </li>
       ))}
     </ul>
@@ -35,35 +19,29 @@ function BarsFigure({ rows, max }) {
 }
 
 /** Repeated events inside a time window, and the alert they raise. */
-function ThresholdFigure({ eventId, count, windowLabel, resultLabel, resultNote }) {
+function ThresholdFigure({ eventId, count, windowLabel, resultLabel }) {
   return (
-    <div className="flex flex-col items-center text-center text-[0.9375rem] leading-snug">
-      <ol aria-label={windowLabel} className="grid w-full gap-1.5" style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}>
+    <div>
+      <p className="flex flex-wrap gap-x-5 leading-tight">
         {Array.from({ length: count }, (_, index) => (
-          <li key={index} className="rounded border border-control bg-paper py-2 font-mono text-sm tabular-nums">
-            {eventId}
-          </li>
+          <span key={index} className={`code text-3xl md:text-4xl ${index === count - 1 ? 'text-accent' : 'text-muted'}`}>{eventId}</span>
         ))}
-      </ol>
-      <p className="mt-2 w-full border-t-2 border-control pt-2">{windowLabel}</p>
-      <ArrowDown size={16} aria-hidden="true" className="my-2 text-muted" />
-      <p className="text-lg font-bold">{resultLabel}</p>
-      <p className="mt-1 text-muted">{resultNote}</p>
+      </p>
+      <p className="mt-3">{windowLabel}</p>
+      <p className="mt-1 font-display text-3xl font-bold text-accent">{resultLabel}</p>
     </div>
   );
 }
 
-/** ATT&CK IDs with what was observed; stacked so it fits a narrow column. */
+/** ATT&CK IDs with what was observed. */
 function TechniquesFigure({ rows }) {
   return (
-    <dl className="text-[0.9375rem] leading-snug">
+    <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
       {rows.map((row) => (
-        <div key={row.code} className="border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
-          <dt className="flex flex-wrap items-baseline gap-x-3">
-            <span className="font-mono text-sm font-medium">{row.code}</span>
-            <span className="font-bold">{row.observed}</span>
-          </dt>
-          <dd className="mt-1 text-muted">{row.technique}</dd>
+        <div key={row.code}>
+          <dt className="code text-3xl leading-none text-accent">{row.code}</dt>
+          <dd className="mt-2 font-semibold">{row.observed}</dd>
+          <dd className="text-base leading-snug">{row.technique}</dd>
         </div>
       ))}
     </dl>
@@ -72,37 +50,45 @@ function TechniquesFigure({ rows }) {
 
 function ListFigure({ items }) {
   return (
-    <ul className="text-[0.9375rem] leading-snug">
-      {items.map((item) => (
-        <li key={item} className="border-t border-line py-2.5 first:border-t-0 first:pt-0 last:pb-0">{item}</li>
-      ))}
+    <ul className="space-y-1.5 font-display text-xl font-semibold leading-snug">
+      {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   );
 }
 
-function ImageFigure({ src, alt, width, height }) {
-  return <img src={src} alt={alt} width={width} height={height} loading="lazy" className="h-auto w-full rounded" />;
-}
-
 const FIGURES = {
-  flow: FlowFigure,
+  access: AccessFigure,
   bars: BarsFigure,
-  threshold: ThresholdFigure,
-  techniques: TechniquesFigure,
   list: ListFigure,
-  image: ImageFigure,
+  techniques: TechniquesFigure,
+  threshold: ThresholdFigure,
 };
 
-/** A project's diagram, chart or capture, drawn from the project data. */
-export default function ProjectFigure({ figure, className = '' }) {
+const CAPTIONS = {
+  'compliance-copilot': 'How one regulation moves through the workflow. The number of requirements is illustrative.',
+  'zero-day-response': 'Three of the techniques we saw, by MITRE ATT&CK ID.',
+  pentest: 'CVSS score of each finding, out of 10.',
+  'homesphere-erm': 'The heatmap in the live tool.',
+  'trading-simulator': 'Practice mode, with the session overlays on.',
+  'student-data-system': 'The security controls in the app.',
+  'windows-monitoring': 'The brute-force rule.',
+};
+
+/** The picture under a case study title: a chart from the project's data, or a capture of it. */
+export default function ProjectFigure({ project, className = '' }) {
+  const { figure, id } = project;
   const Figure = FIGURES[figure?.type];
-  if (!Figure) return null;
+  let content = null;
+  if (id === 'compliance-copilot') content = <div className="h-56 bg-sheet md:h-72"><GapTree /></div>;
+  else if (figure?.type === 'image') {
+    content = <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} className="h-auto w-full" />;
+  } else if (Figure) content = <div className="bg-sheet p-6 md:p-10"><Figure {...figure} /></div>;
+  if (!content) return null;
+  const width = figure?.type === 'image' ? 'max-w-[60rem]' : 'max-w-[52rem]';
   return (
-    <figure className={className}>
-      <div className={`rounded border border-line bg-wash ${figure.type === 'image' ? 'p-1.5' : 'p-4'}`}>
-        <Figure {...figure} />
-      </div>
-      <figcaption className="mt-2 text-sm text-muted">{figure.caption}</figcaption>
+    <figure className={`${width} ${className}`}>
+      {content}
+      {CAPTIONS[id] && <figcaption className="mt-2 text-base text-muted">{CAPTIONS[id]}</figcaption>}
     </figure>
   );
 }

@@ -1,417 +1,329 @@
-// ─── DATA ─────────────────────────────────────────────────────────────────────
+// Every fact here comes from Nathan's resume (public/nathan-salman-resume.pdf) or his project
+// write-ups. Where the two overlap, the resume wins. See PRODUCT.md for the writing rules.
 
-export const NAV_ITEMS = ["Projects", "Experience", "Skills", "About", "Contact"];
+export const NAV_ITEMS = ['Projects', 'Experience', 'Skills', 'About', 'Contact'];
 
 // Display order, by importance and relevance. A project not named here is listed
 // after these, in data order.
 export const PROJECT_ORDER = [
-  "compliance-copilot",
-  "zero-day-response",
-  "pentest",
-  "homesphere-erm",
-  "trading-simulator",
-  "student-data-system",
-  "windows-monitoring"
+  'compliance-copilot',
+  'zero-day-response',
+  'pentest',
+  'homesphere-erm',
+  'trading-simulator',
+  'security-plus-portal',
+  'student-data-system',
+  'windows-monitoring',
 ];
 
 export const PROJECTS = [
   {
-    id: "compliance-copilot",
-    figure: {
-      type: "flow",
-      caption: "From requirement to tracked work",
-      steps: ["Regulatory requirements (JSON)", "Agent parser", "Gap assessment", "Azure DevOps work items", "Dashboard metrics"]
-    },
-    title: "AI-Powered Compliance Copilot",
-    role: "Informatics Capstone",
-    period: "January – June 2026",
-    status: "Completed",
-    tags: ["AI Agents", "Azure DevOps", "Compliance Automation", "Python", "Prompt Engineering"],
-    summary: "I built an AI-driven compliance system that turns regulatory requirements into traceable Azure DevOps work items. It achieved 80% accuracy in gap detection and cut manual review time by weeks per regulation.",
-    sponsor: "Microsoft",
-    noPage: false,
-    overview: "For this Microsoft-sponsored capstone, my team built an AI-driven system that converts regulatory requirements into Azure DevOps work items with built-in traceability and remediation planning. I presented project milestones to Microsoft stakeholders and coordinated with UX and PM teammates on data ingestion pipelines and Copilot agent workflows.",
-    problem: "Security and compliance teams have a highly manual process for turning broad security requirements into actionable Azure DevOps work items. The challenge is automating this mapping process to create clear gap assessments and remediation plans, so teams can accurately track progress and drive measurable compliance improvements.",
-    solution: "We built an AI-driven system that converts regulatory requirements into traceable Azure DevOps work items. The gap assessment logic flags unmet security controls and generates actionable deliverables and remediation plans for GRC teams, achieving 80% accuracy in automated compliance gap detection.",
+    id: 'compliance-copilot',
+    title: 'Compliance Copilot',
+    kind: 'Capstone sponsored by Microsoft',
+    sponsor: 'Microsoft',
+    period: 'Jan to Jun 2026',
+    tags: ['Azure OpenAI', 'Azure DevOps', 'Copilot Studio', 'Python'],
+    summary: 'Five AI agents read hundreds of pages of EU regulations, find the control gaps, and file the fixes in Azure DevOps. I built the agent people talk to and the logic that turns a gap into a ticket.',
+    problemTitle: 'The manual way',
+    problem: 'Someone reads the regulation, works out which security controls are missing, and writes up the work by hand. For EU regulations that took months.',
+    solutionTitle: 'What the workflow does',
+    solution: 'Five agents on Azure split the job. They parse the requirements, score the compliance risk, compare each requirement with existing controls, and flag what is missing. Each gap becomes an epic, user story, or remediation task in Azure DevOps, linked to the requirement it came from. In our tests against manual reviews, an assessment went from months to days.',
+    contributionTitle: 'My part',
+    contribution: 'I built the client-facing agent, the logic that identifies control gaps against Microsoft Security Standards, and the code that calls the Azure DevOps REST API to create the work items. I also presented our milestones to Microsoft, along with the final hand-off to the 15-person team that took the project over.',
+    detailTitle: 'How it’s wired',
     techDetails: [
-      { label: "ADO Integration", value: "Automated creation of Azure DevOps boards and work items using the ADO REST API, linking work items across boards for traceability." },
-      { label: "Data Pipeline", value: "Ingesting and parsing regulatory requirements from 'Team A', mapping outputs to appropriate JSON schema for ADO consumption." },
-      { label: "Dashboard", value: "Displaying key metrics such as compliance gaps, overdue tasks, and actionable insights per sprint." },
-      { label: "AI Prototyping", value: "Using Azure OpenAI to prototype reasoning approaches for the agent to draft documentation, gap assessments, and code patterns." }
+      { label: 'Input', value: 'Regulatory requirements arrive as JSON and are mapped to the schema Azure DevOps expects.' },
+      { label: 'Work items', value: 'Epics, user stories, and tasks are created through the REST API and linked across boards.' },
+      { label: 'Dashboard', value: 'Shows open gaps, overdue tasks, and what needs attention each sprint.' },
+      { label: 'Team', value: 'Weekly check-ins with our Microsoft sponsor. UX and PM teammates worked with me on ingestion and the agent flows.' },
     ],
-    teamProcess: "Our team held weekly check-ins with our Microsoft sponsor. We divided the project into defined milestones: initial onboarding and ADO setup, prototyping the agent interactions, and iterating on the output schemas. I presented milestones directly to Microsoft stakeholders and coordinated with UX and PM teammates on data ingestion pipelines and Copilot agent workflows.",
-    individualContributions: "As a core developer on the team, my technical focus was building the integration pipeline. I architected the bridging logic to interpret the upstream regulatory analysis and map it precisely to Microsoft Security Standards. From there, I implemented the code to programmatically interact with the Azure DevOps REST API, auto-generating the populated work items and standardized gap assessments.",
+    outcomesTitle: 'Where it ended up',
+    outcomes: [
+      'Assessment time for EU regulations went from months to days in our tests.',
+      '80% accuracy at detecting compliance gaps.',
+      'A 15-person Microsoft team took ownership at the end of the capstone.',
+    ],
     takeaways: [
-      "Translating complex regulatory language into structured software requirements demands clear schemas and constrained AI prompts.",
-      "Building for an enterprise environment requires strict adherence to security and integration guidelines, especially with Azure DevOps.",
-      "Iterative testing with stakeholders is vital to ensure our dashboard remains simple, intentional, and not bloated."
+      'Regulatory language only becomes software requirements with a clear schema and tightly constrained prompts.',
+      'Testing with stakeholders is what kept the dashboard simple.',
     ],
-    outcomes: [
-      "Achieved 80% accuracy in automated compliance gap detection.",
-      "Cut manual compliance review time by weeks per regulation.",
-      "Generated traceable Azure DevOps work items and actionable remediation plans for GRC teams.",
-      "Presented project milestones directly to Microsoft stakeholders."
-    ],
-    architecture: "Team A Outputs (JSON) → Agent Parser → Gap Assessment & Remediation Logic → Azure DevOps API → Work Item Creation → Dashboard Metrics"
   },
   {
-    id: "homesphere-erm",
-    screenshots: [
-      { src: "/screenshots/homesphere-raci.png", caption: "RACI matrix — five prioritized risks mapped to 11 organizational roles" }
-    ],
+    id: 'zero-day-response',
+    title: 'Zero-Day Incident Response',
+    kind: 'ThinkCyber UW tabletop challenge',
+    period: 'Nov 2025',
+    tags: ['MITRE ATT&CK', 'Splunk SPL', 'PCI DSS'],
+    summary: 'Five of us worked a simulated breach at a fintech company: a webshell, SQL injection, and a DLL hijack. Then we presented a response plan to a panel of judges.',
     figure: {
-      type: "image", src: "/screenshots/homesphere-heatmap-detail.png", width: 620, height: 465,
-      alt: "Risk heatmap from the live tool: 15 risks plotted by likelihood and impact, with the risk appetite boundary",
-      caption: "Heatmap from the live tool"
-    },
-    title: "HomeSphere Risk Management Tool",
-    role: "Enterprise Risk Management Course Project",
-    period: "January – March 2026",
-    status: "Completed",
-    tags: ["JavaScript", "Firebase", "Risk Management", "ERM", "RACI", "HIPAA", "Risk Heatmap"],
-    summary: "This is a risk management tool I built for HomeSphere Robotics, a fictional consumer robotics company. It includes an interactive 5×5 risk heatmap, weighted impact scoring, and a RACI matrix that saves your data in real-time.",
-    noPage: false,
-    liveUrl: "https://homesphere-92352.web.app/",
-    overview: "I built this tool as a semester-long project for an Enterprise Risk Management course. It implements a production-grade framework for a robotics company that operates inside people's homes. The app handles everything from risk heatmaps to weighted impact scoring and accountability matrices.",
-    problem: "HomeSphere has to manage risks across safety, cybersecurity, and compliance all at once. If a robot malfunctions in someone's home, it's more than just a bug; it's a safety issue. The challenge was building a system that could show these connected risks in a way that engineers and executives could actually use.",
-    solution: "Designed and deployed a web application that embeds HomeSphere's ERM framework into an interactive tool. Risks are plotted on a live 5×5 heatmap weighted by a four-category impact calculator (Trust/Reputational, Operational, Legal/Compliance, Enterprise Value). A configurable risk appetite boundary visually separates acceptable from unacceptable risk. A RACI matrix maps 11 organizational roles to five prioritized enterprise risks. All data persists to Firebase Realtime Database with cross-tab sync and localStorage fallback.",
-    techDetails: [
-      { label: "Risk Heatmap", value: "Interactive 5×5 grid plotting risks by likelihood (1–5) and impact (1–5). Color-coded severity levels: Critical (red), High (orange), Medium (yellow), Low (green). Configurable risk appetite boundary rendered with dashed border and diagonal striping" },
-      { label: "Impact Scoring", value: "Weighted calculator across four categories: Trust/Reputational, Operational Scope, Legal/Compliance/Environmental, and Enterprise Value. Weights are user-configurable (must total 100%) with real-time recalculation across the heatmap" },
-      { label: "RACI Matrix", value: "Responsibility assignment tool mapping five identified enterprise risks to 11 organizational roles (Board, CEO, Safety/QA, Legal/Compliance, Engineering, etc.). Pre-populated with robot safety failures, HIPAA violations, data breaches, and cloud outages" },
-      { label: "Backend", value: "Firebase Realtime Database as primary store with real-time listeners for multi-user sync. Browser localStorage as fallback. Cross-tab synchronization via storage events" },
-      { label: "Risk Domains Covered", value: "Physical safety (unintended robot contact), elder-care monitoring failures, HIPAA/PHI exposure, PII/account data breach, and cloud dependency outage affecting fleet-wide safety monitoring" },
-      { label: "Governance Framework", value: "Three-layer oversight model: Board (appetite/strategy), CEO + ERM function (enterprise view), Functional Leaders (day-to-day ownership). Fourth independent layer: Internal Audit. Escalation logic tied to risk thresholds — physical harm or confirmed regulatory breach triggers Board-level notification" }
-    ],
-    outcomes: [
-      "Deployed live to Firebase Hosting with real-time multi-user data sync",
-      "Identified 15 risks across six domains, with five prioritized risks modeled in the interactive tool",
-      "Mapped HIPAA, CCPA, and GDPR exposure across HomeSphere's product and data surface",
-      "Designed RACI matrix assigning accountability across 11 organizational roles",
-      "Built configurable weighted scoring with live heatmap recalculation",
-      "Framework formally adopted as course deliverable — graded as production-grade ERM proposal"
-    ],
-    architecture: "Risk Register → Weighted Impact Calculator → 5×5 Heatmap → Appetite Threshold → RACI Matrix → Escalation Logic → Firebase Realtime DB"
-  },
-  {
-    id: "trading-simulator",
-    figure: {
-      type: "image", src: "/screenshots/practice-chart.png", width: 1408, height: 720,
-      alt: "TradeForge practice mode: a candlestick chart with Asia, London and New York session overlays",
-      caption: "TradeForge practice chart"
-    },
-    title: "TradeForge",
-    role: "Trading Simulator & Prop Firm Trainer",
-    period: "March 2026 – Present",
-    status: "In Progress",
-    tags: ["React", "Vite", "TradingView Lightweight Charts", "Firebase Auth", "Google Sign-In", "Backtesting", "JavaScript", "ICT / SMC"],
-    summary: "I built TradeForge to go beyond what TradingView offers. It's a full-stack platform for bar-by-bar market replay with real order simulation, a visual backtester, prop firm challenge mode, and accounts that save your trade history automatically.",
-    noPage: false,
-    overview: "TradingView is great, but it's hard to get serious practice because you can't replay markets with real order execution. I built TradeForge to fill that gap. It's a complete trading environment with a replay engine, live order simulation, and a prop firm challenge mode that enforces real risk rules.",
-    problem: "Passing a prop firm challenge requires realistic practice under strict risk rules, but most tools don't track your P&L or enforce daily loss limits. TradingView's replay is read-only, and other simulators are either too expensive or too clunky. I wanted something that combined real simulation with persistent account history.",
-    solution: "Built TradeForge as a full-stack React app on TradingView Lightweight Charts. The replay engine streams historical candles one at a time — you place market and limit orders that fill at real historical prices, just like live trading. The backtesting page uses a visual rule builder (no code needed) to define strategy conditions, then runs them across months of data in seconds. The dashboard tracks your equity curve, trade calendar, win rate, and streak — all saved to your account via Google Sign-In so nothing is lost between sessions.",
-    stats: [
-      { label: "Pages Built", value: "5", sub: "Dashboard, Practice, Backtest, Learn, Glossary" },
-      { label: "Perf Metrics", value: "8+", sub: "P&L, win rate, streak, drawdown, Sharpe, profit factor" },
-      { label: "Auth", value: "Google", sub: "Sign-in with persistent account data & trade history" },
-      { label: "Chart Overlays", value: "Custom", sub: "Kill zones, FVG zones, TP/SL lines, B&R zones" }
-    ],
-    screenshots: [
-      { src: "/screenshots/dashboard.png", caption: "Dashboard — equity curve, prop/paper accounts, market clock & live P&L stats" },
-      { src: "/screenshots/calendar.png", caption: "Trade Calendar — daily P&L heatmap with economic event tags (CPI, FOMC, NFP)" },
-      { src: "/screenshots/practice.png", caption: "Practice Mode — live chart with Asia/London/NY kill zones, SMC overlays & order panel" },
-      { src: "/screenshots/backtest.png", caption: "Backtest Page — Break & Retest zones plotted on chart with visual entry rule builder" }
-    ],
-    featureCards: [
-      {
-        title: "Market Replay Mode",
-        desc: "Replay any historical market candle-by-candle at your own pace. Place market, limit, stop, and stop-limit orders that fill at accurate historical prices, with trailing stop support and a live P&L panel that updates in real time."
-      },
-      {
-        title: "Prop Firm Challenge Simulator",
-        desc: "Configure your challenge rules, like daily loss limits and max drawdown. TradeForge tracks your balance in real time and shows how much room you have left each day, so you build the discipline to pass before going live."
-      },
-      {
-        title: "Google Sign-In & Account Persistence",
-        desc: "Accounts are powered by Google Sign-In, so your trade history, equity curve, and win rate are saved to your profile and available from any device. Prop and paper accounts are tracked separately with a one-click reset option."
-      },
-      {
-        title: "Visual Strategy Builder",
-        desc: "Define trading strategies without writing code. Add condition blocks like entry time windows and breakout zones. The engine auto-calculates entries, stop losses, and take profits for every signal."
-      },
-      {
-        title: "Backtesting Engine & Trade Calendar",
-        desc: "Run strategies across months of data in seconds. Results include a trade log and an equity curve showing your daily P&L, along with markers for economic events like CPI or FOMC."
-      },
-      {
-        title: "ICT / SMC Chart Overlays",
-        desc: "Asia, London, and New York kill zone windows are rendered as colored overlays directly on the chart. FVG (Fair Value Gap) zones are detected automatically. Each overlay is independently toggleable from the chart toolbar."
-      }
-    ],
-    techDetails: [
-      { label: "Auth & Persistence", value: "Google Sign-In via Firebase Auth — user profiles, trade history, equity data, and account balances are persisted per user. Prop and paper accounts are tracked independently with full reset capability" },
-      { label: "Charting", value: "TradingView Lightweight Charts with custom rendering primitives: TP/SL price lines styled to match TradingView's native look, BoxZonePrimitive for ICT kill zone and B&R overlays, FVG zone detection, and SMC overlay toggles" },
-      { label: "Replay Engine", value: "Streams historical OHLCV candles one at a time on a configurable timer. Market, limit, stop, and stop-limit orders are queued and filled at accurate historical prices, with trailing stop logic applied on each bar" },
-      { label: "Rule Engine", value: "Evaluates strategy conditions bar-by-bar across the full dataset. Each condition type (zone_time, br_zone, crossover) uses a signal override pattern to inject entry/SL/TP values, keeping the evaluation loop unified regardless of condition complexity" },
-      { label: "B&R Zone Logic", value: "Per-day state machine tracks three phases: zone establishment (time window), breakout direction (close vs zone boundary), and retest entry (price returns to zone). One-trade-per-zone-per-day flag prevents duplicate signals" },
-      { label: "Dashboard & Analytics", value: "Equity curve chart, trade calendar with daily P&L heatmap and economic event markers (CPI, FOMC, NFP), win/loss streak tracker, profit factor, Sharpe ratio, and best-day metrics — all computed from saved trade history" }
-    ],
-    outcomes: [
-      "Built a full Google-authenticated platform with persistent trade history across sessions",
-      "Replaced TradingView's read-only replay with a real order-simulating engine",
-      "Prop firm challenge mode enforces funded account rules during practice",
-      "Visual rule builder makes strategy backtesting accessible without any coding",
-      "Trade calendar and equity curve give data-driven feedback on trading patterns",
-      "ICT/SMC overlays and Break & Retest detection bring professional tools to the browser"
-    ],
-    liveUrl: "https://es-trading-academy.vercel.app/",
-    architecture: "Historical Data Feed → Replay Engine → Order Queue → Rule Engine → Signal Evaluation → P&L Tracker → Prop Firm Risk Monitor → Results & Trade Log"
-  },
-  {
-    id: "zero-day-response",
-    figure: {
-      type: "techniques",
-      caption: "Selected MITRE ATT&CK techniques from the exercise",
+      type: 'techniques',
       rows: [
-        { code: "T1190", observed: "SQL injection", technique: "Exploit Public-Facing Application" },
-        { code: "T1505.003", observed: ".aspx webshell", technique: "Server Software Component: Web Shell" },
-        { code: "T1574.001", observed: "DLL hijacking", technique: "Hijack Execution Flow: DLL" }
-      ]
+        { code: 'T1190', observed: 'SQL injection', technique: 'Exploit Public-Facing Application' },
+        { code: 'T1505.003', observed: '.aspx webshell', technique: 'Server Software Component: Web Shell' },
+        { code: 'T1574.001', observed: 'DLL hijacking', technique: 'Hijack Execution Flow: DLL' },
+      ],
     },
-    title: "Zero-Day Incident Response Tabletop",
-    role: "ThinkCyber UW Challenge",
-    period: "November 2025",
-    status: "Completed",
-    tags: ["Incident Response", "IOC Analysis", "PCI DSS", "MITRE ATT&CK", "Threat Intelligence"],
-    summary: "As part of a five-person response team, I identified five IOCs in a simulated zero-day exploit, including malicious .aspx files, SQL injection payloads, and DLL hijacking attempts. We presented a full incident response plan to a panel of judges.",
-    noPage: false,
-    overview: "A high-fidelity tabletop exercise simulating a real-world zero-day attack on a fictional fintech company (SecureShare). The exercise required active threat hunting, evidence analysis, and the development of a production-grade incident response plan under time pressure.",
-    problem: "SecureShare's SOC detected anomalous outbound traffic patterns and unusual file writes to their web server. Initial triage was inconclusive. The challenge: determine the attack vector, scope the breach, and produce a complete IR plan within the exercise window.",
-    solution: "I led a systematic investigation using MITRE ATT&CK as the analytical framework — mapping observed behaviors to techniques, building an attack timeline, and developing detection rules and remediation steps aligned to PCI DSS and SEC disclosure requirements.",
+    problemTitle: 'What we were given',
+    problem: 'SecureShare is a made-up fintech company. Its SOC had seen odd outbound traffic and unexpected file writes on a web server, and the first triage was inconclusive. We had to find the way in, work out how far it went, and write the response plan before time ran out.',
+    solutionTitle: 'How we worked it',
+    solution: 'We matched each behavior to a MITRE ATT&CK technique, rebuilt the timeline from there, and wrote the detections and the containment steps against it.',
+    detailTitle: 'What we found and wrote',
     techDetails: [
-      { label: "IOCs Identified", value: "Malicious .aspx webshell (T1505.003), SQL injection payload chains (T1190), DLL search order hijacking (T1574.001), and C2 beaconing over HTTPS" },
-      { label: "Attack Timeline", value: "Reconstructed full kill chain from initial access through lateral movement, privilege escalation, and data exfiltration" },
-      { label: "Detection Rules", value: "SIEM correlation rules written in SPL (Splunk) to detect webshell execution, anomalous SQL patterns, and unusual DLL loads" },
-      { label: "Compliance", value: "Mapped breach to PCI DSS 4.0 incident response requirements (Req 12.10) and SEC cybersecurity disclosure rules (Reg S-K Item 106)" },
-      { label: "Remediation", value: "Phased containment plan: immediate isolation → forensic preservation → eradication → recovery with rollback procedures" }
+      { label: 'Indicators', value: 'A malicious .aspx webshell, chained SQL injection payloads, DLL search order hijacking, and command and control traffic over HTTPS.' },
+      { label: 'Timeline', value: 'Initial access, lateral movement, privilege escalation, then data exfiltration.' },
+      { label: 'Detections', value: 'Eight Splunk rules covering webshell execution, unusual SQL patterns, and unexpected DLL loads.' },
+      { label: 'Containment', value: 'Isolate the hosts, preserve the evidence, eradicate, then recover with rollback procedures.' },
+      { label: 'Disclosure', value: 'PCI DSS 4.0 requirement 12.10, SEC Reg S-K Item 106, and a draft 8-K.' },
     ],
+    outcomesTitle: 'What we handed in',
     outcomes: [
-      "Identified five IOCs as part of a five-person response team",
-      "Presented detection rules, containment steps, and PCI DSS / SEC disclosure alignment to a panel of judges",
-      "Identified 3 distinct attack vectors across the kill chain",
-      "Produced a 25-page incident response report accepted as exercise deliverable",
-      "Wrote 8 Splunk detection rules covering identified TTPs",
-      "Developed SEC 8-K disclosure draft aligned to materiality standards"
+      'Five indicators of compromise across three attack vectors.',
+      'A 25-page incident response report.',
+      'A presentation to the judges covering detection, containment, PCI DSS, and SEC disclosure.',
     ],
-    architecture: "Initial Alert → Threat Hunt → IOC Extraction → MITRE Mapping → Detection Rules → IR Plan → Compliance Reporting"
   },
   {
-    id: "pentest",
+    id: 'pentest',
+    title: 'Web App Penetration Test',
+    kind: 'Black-box test in a sandbox',
+    period: 'Jul 2025',
+    tags: ['Burp Suite', 'Nmap', 'Dirb', 'OWASP Top 10'],
+    summary: 'I tested a deliberately vulnerable web app with no inside knowledge of it. Four findings, each scored, proven, and written up with a fix.',
     figure: {
-      type: "bars",
-      caption: "CVSS score of each finding, out of 10",
+      type: 'bars',
       max: 10,
       rows: [
-        { label: "SQL injection", note: "Critical", value: 9.8 },
-        { label: "Stored XSS", note: "High", value: 8.8 },
-        { label: "Broken authentication", note: "High", value: 7.5 },
-        { label: "Security misconfiguration", note: "Medium", value: 4.3 }
-      ]
+        { label: 'SQL injection', note: 'Critical', value: 9.8 },
+        { label: 'Stored XSS', note: 'High', value: 8.8 },
+        { label: 'Broken authentication', note: 'High', value: 7.5 },
+        { label: 'Misconfiguration', note: 'Medium', value: 4.3 },
+      ],
     },
-    title: "Web Application Penetration Test",
-    role: "Security Assessment Project",
-    period: "July 2025",
-    status: "Completed",
-    tags: ["Penetration Testing", "Burp Suite", "Nmap", "OWASP Top 10", "Vulnerability Assessment"],
-    summary: "I ran a full black-box penetration test on a sandbox web app. I found critical and high-severity vulnerabilities, including SQL injection and broken authentication, then documented exactly how to fix them.",
-    noPage: false,
-    overview: "A structured penetration test following a black-box methodology against a deliberately vulnerable web application environment. The engagement covered OWASP Top 10 vulnerability classes and produced a professional pentest report suitable for executive and technical audiences.",
-    problem: "The target application had never undergone a formal security assessment despite handling simulated user credentials and sensitive form data. Unknown attack surface with no baseline security posture established.",
-    solution: "Executed a full penetration test across reconnaissance, scanning, exploitation, and reporting phases. Documented all findings with CVSS scores, proof-of-concept evidence, and prioritized remediation steps.",
+    problemTitle: 'The target',
+    problem: 'A practice app that stores test credentials and form data and had never been assessed. Black-box means I had no source code and no inside information.',
+    solutionTitle: 'How I tested it',
+    solution: 'Recon, scanning, exploitation, and a report. I chained the SQL injection with a file upload bypass to get simulated remote code execution, then retested after the fixes went in.',
+    detailTitle: 'Step by step',
     techDetails: [
-      { label: "Reconnaissance", value: "Passive OSINT using WHOIS, DNS enumeration; active scanning with Nmap for service/version detection and Dirb for directory enumeration" },
-      { label: "Vulnerability Scanning", value: "Burp Suite for web application scanning; manual testing for business logic flaws not detectable by automated tools" },
-      { label: "Exploitation", value: "Confirmed SQL injection via manual payload testing; XSS via DOM manipulation; session token entropy analysis revealing predictable tokens" },
-      { label: "Findings", value: "Critical: SQLi (CVSS 9.8), High: Stored XSS (CVSS 8.8) and Broken Auth (CVSS 7.5), Medium: Security misconfigurations (CVSS 4.3)" },
-      { label: "Reporting", value: "Executive summary + technical findings report with CVSS scoring, PoC screenshots, and remediation roadmap" }
+      { label: 'Recon', value: 'WHOIS and DNS first, then Nmap for services and versions and Dirb for hidden directories.' },
+      { label: 'Scanning', value: 'Burp Suite, plus manual testing for business logic flaws.' },
+      { label: 'Exploitation', value: 'Hand-written SQL payloads, XSS through the DOM, and session tokens with too little entropy to be safe.' },
+      { label: 'Report', value: 'An executive summary, CVSS scores, proof of concept screenshots, and fixes in priority order.' },
     ],
-    outcomes: [
-      "Identified 4 unique vulnerability classes across the application",
-      "Achieved simulated RCE via chained SQLi and file upload bypass",
-      "Produced professional pentest report in industry-standard format",
-      "All critical findings resolved in follow-up remediation verification"
-    ],
-    architecture: "Scope Definition → Recon → Scanning → Exploitation → Post-Exploitation → Reporting → Remediation Verification"
+    outcomesTitle: 'After the retest',
+    outcomes: ['All critical findings were resolved when I checked the fixes.'],
   },
   {
-    id: "windows-monitoring",
+    id: 'homesphere-erm',
+    title: 'HomeSphere Risk Tool',
+    kind: 'Enterprise risk management course',
+    period: 'Jan to Mar 2026',
+    tags: ['JavaScript', 'Firebase', 'HIPAA', 'CCPA', 'GDPR'],
+    summary: 'A working risk register for a made-up company that puts robots in people’s homes. Fifteen risks sit on a live heatmap, and the dashed line marks what the company won’t accept.',
+    liveUrl: 'https://homesphere-92352.web.app/',
     figure: {
-      type: "threshold",
-      caption: "How the brute-force rule fires (spacing is illustrative)",
-      eventId: "4625",
+      type: 'image',
+      src: '/screenshots/homesphere-heatmap.png',
+      width: 1280,
+      height: 900,
+      alt: 'Risk heatmap from the live tool: 15 risks plotted by likelihood and impact, with the risk appetite boundary',
+    },
+    screenshots: [
+      { src: '/screenshots/homesphere-raci.png', title: 'RACI matrix', caption: 'The five top risks mapped to 11 roles.' },
+    ],
+    problemTitle: 'The company',
+    problem: 'HomeSphere Robotics is fictional, but the problem isn’t: when a robot fails in someone’s living room, it can be a safety, privacy, and legal issue on the same day. Engineers and executives need to look at the same picture of that.',
+    solutionTitle: 'The tool',
+    solution: 'You score a risk on likelihood and on four weighted kinds of impact, and it lands on a 5×5 grid. Change the weights and the grid moves. The dashed line is the company’s risk appetite, and the RACI matrix says who answers for the top five.',
+    detailTitle: 'How it works',
+    techDetails: [
+      { label: 'Scoring', value: 'Trust and reputation, operations, legal and compliance, and enterprise value. The weights are yours to set and must total 100%.' },
+      { label: 'Ownership', value: 'Eleven roles, from the board to safety to internal audit, against the five top risks.' },
+      { label: 'Escalation', value: 'Physical harm or a confirmed regulatory breach goes straight to the board.' },
+      { label: 'Storage', value: 'Firebase Realtime Database, so several people can edit at once, with localStorage as a fallback.' },
+    ],
+    outcomesTitle: 'What’s in it',
+    outcomes: [
+      '15 risks across six domains, with the top five modeled in the tool.',
+      'HIPAA, CCPA, and GDPR exposure mapped across the product and its data.',
+    ],
+  },
+  {
+    id: 'trading-simulator',
+    title: 'TradeForge',
+    kind: 'My own project, still building',
+    period: 'Mar 2026 to now',
+    tags: ['React', 'Lightweight Charts', 'Firebase Auth'],
+    summary: 'Replay old market days one candle at a time and trade them with orders that fill at the real price. I built it because TradingView’s replay is read-only.',
+    liveUrl: 'https://es-trading-academy.vercel.app/',
+    figure: {
+      type: 'image',
+      src: '/screenshots/practice.png',
+      width: 1914,
+      height: 1000,
+      alt: 'TradeForge practice mode: a candlestick chart with Asia, London and New York session overlays and an order panel',
+    },
+    screenshots: [
+      { src: '/screenshots/dashboard.png', title: 'Dashboard', caption: 'Equity curve, prop and paper accounts, market clock, and P&L.' },
+      { src: '/screenshots/calendar.png', title: 'Trade calendar', caption: 'Daily P&L, with CPI, FOMC, and NFP days marked.' },
+      { src: '/screenshots/backtest.png', title: 'Backtest', caption: 'Break and retest zones on the chart, with the rule builder below.' },
+    ],
+    problemTitle: 'Why I built it',
+    problem: 'Passing a prop firm challenge means trading under strict loss limits, and most tools don’t track your P&L or enforce those limits. TradingView’s replay doesn’t take orders. The other simulators were expensive or clunky.',
+    solutionTitle: 'What it does',
+    solution: 'The replay engine plays historical candles one at a time while your orders wait in a queue and fill at the price that actually traded. Challenge mode enforces daily loss and drawdown limits. The backtester lets you build a strategy out of blocks, without code, and runs it over months of data in seconds.',
+    detailTitle: 'Under the hood',
+    techDetails: [
+      { label: 'Orders', value: 'Market, limit, stop, and stop-limit, with trailing stops recalculated on every bar.' },
+      { label: 'Rule engine', value: 'Checks conditions bar by bar. A condition can override the entry, stop, or target, so the main loop never has to change.' },
+      { label: 'Break and retest', value: 'A small state machine per day: mark the zone, wait for the breakout, enter on the retest. One trade per zone per day.' },
+      { label: 'Overlays', value: 'Asia, London, and New York sessions, plus fair value gaps, drawn with custom chart primitives.' },
+      { label: 'Accounts', value: 'Google sign-in. Prop and paper accounts are kept apart, and either one can be reset.' },
+    ],
+  },
+  {
+    id: 'security-plus-portal',
+    title: 'Security+ Learning Portal',
+    kind: 'ThinkCyber UW',
+    period: 'Feb 2026 to now',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+    summary: 'The site our club’s Security+ students study on. They can save an exam halfway, come back to it, and see how they’re doing. 50+ people use it.',
+    figure: {
+      type: 'access',
+      rows: [
+        { who: 'Students', can: 'Save and resume exams, schedule classes, track progress' },
+        { who: 'Officers', can: 'Admin actions, enforced by role in the API' },
+      ],
+    },
+    solutionTitle: 'What I worked on',
+    solution: 'I co-developed the portal for the Security+ prep course I run at ThinkCyber. I also separated course enrollment from club onboarding, so joining the club and joining the class are two different things.',
+    detailTitle: 'Details',
+    techDetails: [
+      { label: 'Access', value: 'The API checks your role before any administrative action.' },
+      { label: 'Tests', value: 'API regression tests cover course permissions, saved exams, progress reports, and officer onboarding.' },
+      { label: 'Stack', value: 'React in front, Node.js and Express behind it, MongoDB for storage.' },
+    ],
+  },
+  {
+    id: 'student-data-system',
+    title: 'Student Records App',
+    kind: 'Full-stack web app',
+    period: 'Sep to Dec 2024',
+    tags: ['Flask', 'Python', 'MySQL'],
+    summary: 'A records app for 200+ users that replaced spreadsheets any staff member could open. Logins, roles, and queries about 40% faster.',
+    figure: {
+      type: 'list',
+      items: ['Parameterized queries', 'CSRF tokens on every form', 'Rate-limited logins', 'Role checks on each route', 'bcrypt password hashes'],
+    },
+    problemTitle: 'What it replaced',
+    problem: 'Student records lived in spreadsheets with no access control and no validation. Typos were common, and queries on the larger sets timed out.',
+    solutionTitle: 'What I built',
+    solution: 'A Flask app where academic staff manage enrollment, grades, and profiles. Who you are decides what you can see, the server checks what you type, and the database is indexed for the lookups people actually run.',
+    detailTitle: 'Details',
+    techDetails: [
+      { label: 'Backend', value: 'Flask with SQLAlchemy, and Flask-Login for sessions.' },
+      { label: 'Database', value: 'Normalized MySQL. Composite indexes made retrieval about 40% faster.' },
+      { label: 'Frontend', value: 'Jinja2 templates, DataTables.js for sorting and filtering, Chart.js for the dashboards.' },
+    ],
+  },
+  {
+    id: 'windows-monitoring',
+    title: 'Windows Security Monitor',
+    kind: 'Course lab, PowerShell',
+    period: 'Jun 2025',
+    tags: ['PowerShell', 'Windows events', 'NIST CSF', 'Splunk'],
+    summary: 'A script that reads Windows event logs and speaks up when something looks wrong. It caught a simulated brute-force attack 12 seconds after the fifth failed logon.',
+    figure: {
+      type: 'threshold',
+      eventId: '4625',
       count: 5,
-      windowLabel: "5 failed logons inside 60 seconds",
-      resultLabel: "Brute-force alert",
-      resultNote: "12 seconds after the threshold in the simulation"
+      windowLabel: 'Five failed logons in 60 seconds',
+      resultLabel: 'Brute-force alert',
     },
     watchlist: {
-      caption: "Events the monitor watches",
+      caption: 'Events the monitor watches',
       events: [
-        { id: "4624 / 4625", meaning: "Logon and failed logon" },
-        { id: "4648", meaning: "Logon with explicit credentials" },
-        { id: "4720", meaning: "Account creation" },
-        { id: "4698", meaning: "Scheduled task creation" },
-        { id: "7045", meaning: "Service install" }
+        { id: '4624, 4625', meaning: 'Logon, failed logon' },
+        { id: '4648', meaning: 'Logon with explicit credentials' },
+        { id: '4720', meaning: 'Account created' },
+        { id: '4698', meaning: 'Scheduled task created' },
+        { id: '7045', meaning: 'Service installed' },
       ],
-      alerts: [
-        "Five or more failed logons in 60 seconds raise a brute-force alert.",
-        "A new admin account raises an immediate critical alert."
-      ]
+      alerts: ['A new admin account raises a critical alert straight away.'],
     },
-    title: "Windows Security Monitoring System",
-    role: "Incident Response / SIEM Project",
-    period: "June 2025",
-    status: "Completed",
-    tags: ["PowerShell", "SIEM", "NIST CSF", "Windows Events", "Splunk"],
-    summary: "I built a PowerShell tool to monitor Windows event logs and catch unauthorized access in real time. It generates alerts and builds a SOC dashboard to mimic an enterprise security workflow.",
-    noPage: false,
-    overview: "A lightweight security monitoring solution built in PowerShell that ingests Windows Event Logs, correlates events against detection rules, and surfaces findings through an automated HTML dashboard — mimicking the workflow of enterprise SIEM tools like Splunk.",
-    problem: "Small teams without enterprise SIEM budgets lack visibility into authentication anomalies, privilege escalation attempts, and lateral movement on Windows systems. Native Windows Event Viewer is not operationally scalable.",
-    solution: "Developed a PowerShell-based monitoring engine that continuously parses Security, System, and Application event logs, applies detection logic aligned to NIST CSF Detect function, and generates timestamped alerts with an auto-refreshing HTML dashboard.",
+    problemTitle: 'Why',
+    problem: 'Small teams often can’t pay for a SIEM, but they still need to notice failed logons, new admin accounts, and lateral movement. Event Viewer isn’t built for that.',
+    solutionTitle: 'How it works',
+    solution: 'PowerShell keeps reading the Security, System, and Application logs, runs its rules against them, and writes timestamped alerts to an HTML dashboard that refreshes itself. Task Scheduler keeps it running.',
+    detailTitle: 'Mapping and results',
     techDetails: [
-      { label: "Detection Rules", value: "Event ID monitoring for 4624/4625 (logon/failure), 4648 (explicit credentials), 4720 (account creation), 4698 (scheduled task creation), 7045 (service install)" },
-      { label: "Alert Logic", value: "Threshold-based alerting: 5+ failed logons in 60s triggers brute-force alert; new admin account creation triggers immediate critical alert" },
-      { label: "Dashboard", value: "Auto-generated HTML report with color-coded severity, timeline charts — scheduled via Windows Task Scheduler" },
-      { label: "NIST Alignment", value: "Mapped to NIST CSF 2.0 Detect (DE.CM, DE.AE) and Respond (RS.AN) functions" },
-      { label: "Tools", value: "PowerShell, Windows Event Viewer, Splunk" }
+      { label: 'NIST CSF 2.0', value: 'Detect (DE.CM, DE.AE) and Respond (RS.AN).' },
+      { label: 'Time to detect', value: 'About 70% shorter than reading the logs by hand.' },
+      { label: 'After the course', value: 'The dashboard was used as the SOC workflow exercise in the lab.' },
     ],
-    outcomes: [
-      "Detected simulated brute-force attack within 12 seconds of threshold breach",
-      "Reduced mean-time-to-detect (MTTD) by ~70% vs. manual log review",
-      "Dashboard adopted as SOC workflow simulation tool in course lab",
-      "Applied NIST incident response principles throughout the workflow"
-    ],
-    architecture: "Event Log Sources → PowerShell Collector → Detection Engine → Alert Queue → HTML Dashboard → SOC Review"
   },
-  {
-    id: "student-data-system",
-    figure: {
-      type: "list",
-      caption: "Security controls in the app",
-      items: [
-        "Parameterized queries",
-        "CSRF tokens on all forms",
-        "Rate limiting on authentication endpoints",
-        "Role-based route guards",
-        "bcrypt password hashing"
-      ]
-    },
-    title: "Student Data Management System",
-    role: "Full-Stack Web Application",
-    period: "September – December 2024",
-    status: "Completed",
-    tags: ["Flask", "Python", "SQL", "Authentication", "Security Best Practices"],
-    summary: "I built a Flask web app to handle records for over 200 users. It features secure authentication and admin dashboards, and it managed to speed up data retrieval by about 40%.",
-    noPage: false,
-    overview: "A production-grade student records management system built with Flask and MySQL, designed for academic staff to manage enrollment data, grades, and student profiles. Security and performance were first-class design requirements.",
-    problem: "The existing system used spreadsheets with no access control, exposing all student records to any staff member. Data entry errors were frequent with no validation layer, and queries on large datasets were timing out.",
-    solution: "Built a full-stack web application with role-based access control (RBAC), server-side input validation, parameterized SQL queries to eliminate injection risks, and optimized database indexing to dramatically improve query performance.",
-    techDetails: [
-      { label: "Backend", value: "Flask (Python) with SQLAlchemy ORM, Flask-Login for session management, and bcrypt for password hashing" },
-      { label: "Database", value: "MySQL with normalized schema design, composite indexes on frequently queried columns" },
-      { label: "Security", value: "Parameterized queries (100% SQLi protection), CSRF tokens on all forms, rate limiting on auth endpoints, and role-based route guards" },
-      { label: "Frontend", value: "Jinja2 templating with responsive UI, DataTables.js for client-side filtering/sorting, and Chart.js dashboards" },
-      { label: "Performance", value: "Query optimization and composite indexes cut data retrieval time by ~40%" }
-    ],
-    outcomes: [
-      "Deployed to serve 200+ active users across academic departments",
-      "~40% improvement in data retrieval efficiency through indexing strategy",
-      "Prevented SQL injection via parameterized queries throughout the app",
-      "Reduced data entry errors through robust server-side validation"
-    ],
-    architecture: "Browser → Flask Routes → Auth Middleware → Business Logic → SQLAlchemy ORM → MySQL"
-  }
 ];
 
 export const EXPERIENCE = [
   {
-    title: "Information Security Intern",
-    company: "Velera",
-    location: "Remote",
-    period: "June – August 2026",
-    type: "Internship",
+    title: 'Information Security Intern',
+    company: 'Velera',
+    where: 'Remote internship',
+    period: 'Jun to Aug 2026',
     bullets: [
-      "Built 15+ new detection rules in Rapid7 InsightIDR (SIEM) to strengthen threat detection coverage for the security operations team.",
-      "Triaged daily security alerts from Fidelis EDR, Rapid7 InsightIDR, and Proofpoint, investigating events across the organization to support timely threat detection and response.",
-      "Researched adversary attack techniques and mapped detections to the MITRE ATT&CK framework to improve security visibility."
-    ]
+      'Built 15+ production detection rules for phishing in Proofpoint, unauthorized VPN use in Rapid7 InsightIDR, and data loss prevention.',
+      'Tuned 3 to 5 rules to cut false positives, and tested the changes with peers in a sandbox before they went live.',
+      'Investigated 10 to 30 alerts a week with Rapid7 LEQL and PowerShell, pulling together SIEM, Fidelis EDR, and Proofpoint data.',
+      'Mapped our rules to MITRE ATT&CK so analysts could see what was covered.',
+      'Wrote a playbook for five alert scenarios and shared it with the 15-person SOC.',
+    ],
   },
   {
-    title: "VP of Technology Officer",
-    company: "ThinkCyber UW",
-    location: "Seattle, WA",
-    period: "February 2026 – Present",
-    type: "Club Officer",
+    title: 'VP of Technology',
+    company: 'ThinkCyber UW',
+    where: 'Club officer, Seattle',
+    period: 'Feb 2026 to now',
     bullets: [
-      "Lead weekly Security+ exam prep sessions for a cohort of 20 UW students, covering exam domains, practice questions, and study strategy to guide them toward passing CompTIA Security+.",
-      "Oversee the club's technical infrastructure as an executive officer, building and maintaining the website and driving feature improvements to support a growing membership."
-    ]
+      'Redesigned and lead Security+ prep: 50+ students over four quarters. Everyone in the cohort who sat the exam passed.',
+      'Write the lectures and run hands-on labs on SQL injection and cross-site scripting.',
+      'Manage two technology officers in a club of 100+ members.',
+    ],
   },
   {
-    title: "Public Relations Officer",
-    company: "Husky Table Tennis Club",
-    location: "Seattle, WA",
-    period: "January 2024 – Present",
-    type: "Club Officer",
+    title: 'IT Support and Front Desk',
+    company: 'Mill Creek Tennis Club',
+    where: 'Part-time, Mill Creek',
+    period: 'Jan 2019 to Jun 2026',
     bullets: [
-      "Manage club communications and social media presence, keeping 100+ members informed on upcoming events, tournaments, and fundraisers.",
-      "Coordinate and run league tournaments, fostering an inclusive and competitive environment for players of all skill levels."
-    ]
+      'IT support for 200+ staff and members: hardware, Wi-Fi, and network problems.',
+      'Redesigned the club website and launched online court reservations.',
+    ],
   },
   {
-    title: "Tennis Shop Associate",
-    company: "Avanti Sports Seattle",
-    location: "Seattle, WA",
-    period: "December 2023 – June 2026",
-    type: "Part-Time",
+    title: 'Tennis Shop Associate',
+    company: 'Avanti Sports',
+    where: 'Part-time, Seattle',
+    period: 'Dec 2023 to Jun 2026',
     bullets: [
-      "Provided personalized equipment recommendations to 1,000+ customers, leveraging deep product knowledge to drive a 15% increase in repeat business.",
-      "Optimized the racket stringing workflow, completing 1,500+ string jobs while cutting average turnaround time by 30%."
-    ]
+      'Strung 1,500+ rackets, and cut the average turnaround by 30% by changing how we worked.',
+      'Helped 1,000+ customers choose equipment. Repeat business rose 15%.',
+    ],
   },
   {
-    title: "IT Support & Front Desk Associate",
-    company: "Mill Creek Tennis Club",
-    location: "Mill Creek, WA",
-    period: "January 2019 – June 2026",
-    type: "Part-Time",
-    bullets: [
-      "Delivered hands-on IT support for hardware, Wi-Fi infrastructure, and network troubleshooting, maintaining reliable daily operations for staff and members.",
-      "Led a full website redesign and built an online reservation system, increasing member engagement by 35% and cutting scheduling errors by 50%."
-    ]
-  }
+    title: 'Public Relations Officer',
+    company: 'Husky Table Tennis Club',
+    where: 'Club officer, Seattle',
+    period: 'Jan 2024 to now',
+    bullets: ['Run announcements and social media for 100+ members, and help run league tournaments.'],
+  },
 ];
 
 export const SKILLS_DATA = [
-  {
-    category: "Cybersecurity",
-    items: ["Incident Response", "Vulnerability Assessment", "Risk Assessment", "Governance & Compliance", "Gap Assessment", "Compliance Reporting", "MITRE ATT&CK", "NIST CSF", "PCI DSS", "Cloud Security", "Log Analysis", "Networking", "Firewalls", "TCP Wrappers"]
-  },
-  {
-    category: "Security Tools",
-    items: ["Rapid7 InsightIDR (SIEM)", "Fidelis EDR", "Proofpoint", "Splunk (SIEM)", "Windows Event Viewer", "Burp Suite", "Wireshark", "Nmap", "Metasploit", "Fail2Ban", "Dirb"]
-  },
-  {
-    category: "Programming & Scripting",
-    items: ["Python", "PowerShell", "SQL", "JavaScript", "Java", "R", "Git", "Prompt Engineering", "AI Agent Development"]
-  },
-  {
-    category: "Systems & Networks",
-    items: ["Linux", "Windows", "Network Security", "Vulnerability Scanning", "Firewall Management"]
-  },
-  {
-    category: "Data & Web",
-    items: ["Flask", "React", "HTML", "CSS", "MySQL", "Firebase", "Azure DevOps", "Matplotlib", "Seaborn", "Data Visualization"]
-  }
+  { category: 'Security operations', items: ['Rapid7 InsightIDR', 'Splunk', 'Fidelis EDR', 'Proofpoint', 'Windows Event Viewer', 'detection engineering', 'alert triage', 'incident response'] },
+  { category: 'Testing', items: ['Burp Suite', 'Metasploit', 'Nmap', 'Wireshark'] },
+  { category: 'Frameworks', items: ['MITRE ATT&CK', 'NIST\u00a0CSF', 'ISO\u00a027001', 'SOC\u00a02', 'PCI DSS', 'risk assessment', 'gap analysis'] },
+  { category: 'Code', items: ['Python', 'PowerShell', 'SQL', 'Rapid7 LEQL', 'Java', 'JavaScript', 'Flask', 'React', 'Node.js', 'MongoDB'] },
+  { category: 'Cloud and automation', items: ['Azure DevOps', 'Copilot Studio', 'Azure OpenAI', 'Azure AI Foundry', 'Power Automate'] },
+  { category: 'Systems', items: ['Linux', 'Windows', 'Docker', 'network security', 'firewall management'] },
 ];
-

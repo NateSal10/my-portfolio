@@ -11,6 +11,7 @@ Mode: experience. Audience: security hiring managers and engineers deciding whet
 Success: within one screen they see the role sought and the Velera detection work, then read how work was done.
 Constraints: facts only; no heavy animation; dark (default) and light modes; case-study navigation kept.
 Revision 2026-11-30 (owner): the shipped direction is a blend with the earlier dark look. DESIGN.md is authoritative where the contract below differs.
+Revision 2026-12-22 (owner): asked for a more personal, unique design with AI-design tells removed. Court green, timber amber and Besley replace midnight and cyan; projects show their own data. DESIGN.md is authoritative.
 Unresolved: factual claims are not changed without the owner.
 
 ## Direction contract
