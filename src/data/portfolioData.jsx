@@ -293,6 +293,13 @@ export const EXPERIENCE = [
     ],
   },
   {
+    title: 'Racket Stringer',
+    company: 'UW Men’s Tennis',
+    where: 'Seattle',
+    period: '2026 to now',
+    bullets: ['String rackets for the University of Washington men’s tennis team.'],
+  },
+  {
     title: 'IT Support and Front Desk',
     company: 'Mill Creek Tennis Club',
     where: 'Part-time, Mill Creek',
