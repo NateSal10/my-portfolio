@@ -2,15 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  background: #f5f6f2;
+/* Blend: the earlier midnight-and-cyan look on the flat, readable system. Dark is the default. */
+:root {
+  --paper: #f8fafc;
+  --sheet: #ffffff;
+  --wash: #eef2f7;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #d6dee8;
+  --control: #64748b;
+  --accent: #155e75;
+  --accent-strong: #0e4558;
+  --accent-ink: #ffffff;
+  --danger: #b91c1c;
+  color-scheme: light;
 }
-html[data-theme="dark"] {
-  background: #131a2a;
+
+:root[data-theme='dark'] {
+  --paper: #030712;
+  --sheet: #0c1322;
+  --wash: #121b2e;
+  --ink: #f1f5f9;
+  --muted: #a3b1c6;
+  --line: #1f2a3d;
+  --control: #6b7a93;
+  --accent: #67e8f9;
+  --accent-strong: #a5f3fc;
+  --accent-ink: #04141a;
+  --danger: #fca5a5;
   color-scheme: dark;
 }
 
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-padding-top: 5rem;
+    scrollbar-color: var(--control) var(--paper);
+  }
+
+  body {
+    @apply font-sans text-base;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  input, textarea {
+    caret-color: var(--accent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::marker {
+    color: var(--control);
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[74rem] px-5 sm:px-8;
+  }
+
+  /* Inline-level link with a touch-sized hit area. */
+  .link {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-accent underline transition-colors hover:text-accent-strong;
+  }
+
+  .button {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl border px-5 font-medium transition-colors;
+  }
+
+  .button-primary {
+    @apply border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong;
+  }
+
+  .button-secondary {
+    @apply border-control text-ink hover:bg-wash;
+  }
+
+  /* A selected toggle must not rely on colour alone (forced-colours mode). */
+  .button[aria-pressed='true'] {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  .icon-button {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded text-ink transition-colors hover:bg-wash;
+  }
+
+  .field {
+    @apply mt-1.5 w-full rounded border border-control bg-paper px-3 py-2.5 text-base text-ink aria-[invalid=true]:border-danger;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+  }
 }

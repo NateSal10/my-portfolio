@@ -1,23 +1,17 @@
 # My Portfolio Architecture Guide
 
 ## Project Overview
-Nathan Salman's personal portfolio. React + Vite, with a small Tailwind base layer and hand-written CSS for the actual design.
+A personal portfolio (React 19, Vite, Tailwind CSS 3) for cybersecurity hiring teams. Read `PRODUCT.md` for audience and facts, and `DESIGN.md` before changing anything visual.
 
 ## Where things live
-- **Content**: `src/data/portfolioData.jsx` holds `PROJECTS`, `EXPERIENCE`, `SKILLS_DATA`, `NAV_ITEMS`, and `LINKS`. Add new items there, never hardcoded in `App.jsx`.
-- **Case study covers and headlines**: `src/data/caseStudyPresentation.js`, keyed by project id.
-- **Project previews on the homepage**: `public/projects/<id>.webp`, captured from each case study cover. `thumb.bg` in the presentation file is the image's edge color, used to letterbox it seamlessly. After changing a cover, rerun `node scripts/capture-project-thumbs.cjs` with the dev server on port 5173 and update `thumb.bg` if the cover's background changed. A new project needs a cover, a thumb, and a presentation entry.
-- **Routing**: case studies open at `#<project-id>`, e.g. `#pentest` (see `projectFromHash` in `App.jsx`), so browser back and shared links work.
-- **Asset paths**: reference files in `public/` with relative paths (`projects/x.webp`, not `/projects/x.webp`); `vite.config.js` uses `base: './'`.
-- **Main page styles**: `src/site.css` (design tokens at the top). Case study styles: `src/components/ProjectCaseStudy.css`.
+- **Content:** `src/data/portfolioData.jsx` (`PROJECTS`, `EXPERIENCE`, `SKILLS_DATA`, navigation) and `src/data/profile.js` (identity, about, education, contact). Do not hardcode project items in components; append them to the data arrays.
+- **Case study notes:** `src/data/caseStudyPresentation.js`.
+- **New project:** give it a unique `id` and `title`; add `figure` and the case study fields as you have them, and place its `id` in `PROJECT_ORDER` (ranked by the owner's view of importance; ask before reordering).
+- **Components:** `src/components/`, with case study pieces in `case-study/` and project charts in `figures/`.
+- **Colour and type tokens:** CSS variables in `src/index.css`, mapped in `tailwind.config.js`.
 
-## Design direction (Nov 2026 redesign)
-The old glassmorphism / blue-cyan gradient / glow-blob look was removed on purpose because it read as generic AI output. Do not bring it back.
-- **Palette**: paper `#f5f6f2`, ballpoint ink `#1a2540`, pencil grey `#5e6675`, rule `#d5d8d0`, optic yellow `#dcef4c`. Dark mode uses navy paper `#131a2a`.
-- **One bold device**: the optic-yellow highlighter (a tennis ball, and an analyst marking what matters in a log). Use it sparingly: a couple of facts in the hero, hover on project titles, the headline result number on case studies.
-- **Type**: Archivo only. Expanded width (`font-stretch`) and heavy weight for the name and headings, normal width for everything else. No monospace labels, no all-caps eyebrows.
-- **Layout**: left-aligned and easy to scan. Projects lead with their own cover image (featured first project, then two columns); experience is a dated list. Avoid grids of identical bordered cards. No gradients, glass blur, drop-shadow glows, or emoji.
-- **Motion**: only the hero highlighter swipe on load and hover feedback. No scroll-triggered fade-ins, typing effects, or floating shapes. Respect `prefers-reduced-motion`.
+## Design direction
+The previous glassmorphism and gradient style was replaced in November 2026 by a dark-by-default blend: two-tone name, project cards three across, credential cards, one Experience section. Follow `DESIGN.md`: no glows, gradients, pill walls or entrance animation. `framer-motion` is still listed in `package.json` but is not used.
 
-## Writing style
-First person, plain verbs, short sentences. No em dashes, no middle-dot separators, no "not just X, it's Y", no words like "production-grade", "high-fidelity", or "leverage". Write date ranges as "Jan to Jun 2026" or "Mar 2026 to now". Keep every fact accurate to the resume; don't invent numbers.
+## Checks
+`npm run lint` and `npm run build`. There is no test framework.

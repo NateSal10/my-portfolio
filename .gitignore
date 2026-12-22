@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 .vercel
 .claude/
+
+# Impeccable runtime output (the project records beside it are meant to be committed)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/live/server.json
+.impeccable/live/sessions/
