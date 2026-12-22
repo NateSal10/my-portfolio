@@ -45,6 +45,7 @@ The resume PDF in `public/` is the source of truth. Where the site and the resum
 - CompTIA Security+ (May 2026); Purdue and Simplilearn cybersecurity certificate (August 2025).
 - B.S. Informatics, University of Washington, expected March 2027; GPA 3.86.
 - Microsoft-sponsored compliance capstone: assessments of EU regulations went from months to days in tests. The 80% gap-detection accuracy comes from earlier project notes and is not on the resume.
+- Racket stringer for the UW men's tennis team, 2026 (told to us by the owner; not on the resume).
 - Eight project write-ups; real TradeForge and HomeSphere screenshots in `public/screenshots/`; live links for both.
 - No screenshots, rule samples, logs or report excerpts exist for the other projects or the internship. Do not fabricate them.
 
